@@ -1,3 +1,8 @@
+[1.8.5]
+
+1=* Fixed issues caused by unobtainable ships being attempted to be removed from the starting ship selection despite never being added
+2=* Fixed issue with variated broadcasts breaking SRO calls.
+
 [1.8.4]
 
 1=* Fixed critical issue with the ShowReliabilty module that could cause a crash on certain configurations on release builds

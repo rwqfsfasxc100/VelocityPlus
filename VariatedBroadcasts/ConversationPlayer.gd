@@ -35,25 +35,26 @@ func vp_conversation_UV(how:bool):
 	broadcast_variations = how
 
 
-var broadcast_variations:bool = true
+var broadcast_variations : bool = true
 var vp_varbroadcastshandler_uinit : bool = false
 func _ready():
-	var pointersVP:HevLibPointers = ModLoader._savedObjects[0]
+	var pointersVP : HevLibPointers = ModLoader._savedObjects[0]
 	if vp_varbroadcastshandler_uinit:
 		pointersVP.log_double_load_error(get_script().resource_path)
 	vp_varbroadcastshandler_uinit = true
+	var random : int = CurrentGame.srai(hash(CurrentGame.getDateString()),1)[0]
 	if name.begins_with("DIALOG_SALVAGE_"):
 		pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_conversation_UV",self,"VelocityPlus","VP_RING","broadcast_variations")
 		broadcast_variations = pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_RING","broadcast_variations",true)
 		if broadcast_variations:
-			var rename_this_comms_to:String = ""
+			var rename_this_comms_to : String = ""
 			if name.begins_with("DIALOG_SALVAGE_EXPOSE_"):
-				var random:int = (randi() % 74) + 6
-				poiTimeHours = random
-				if random < 16:
+				var rd : int = (random % 74) + 6
+				poiTimeHours = rd
+				if rd < 16:
 					rename_this_comms_to = "DIALOG_SALVAGE_EXPOSE_FAST_" + name.split("DIALOG_SALVAGE_EXPOSE_")[1]
-			if randi() % 2 == 0:
-				var stat:int = pointersVP.Achievements.__get_stat_data("stat:salvaged_ships")
+			elif random % 2 == 0:
+				var stat : int = pointersVP.Achievements.__get_stat_data("stat:salvaged_ships")
 				if name.begins_with("DIALOG_SALVAGE_START_"):
 					if stat > 6 and stat < 15:
 						rename_this_comms_to = "DIALOG_SALVAGE_START_BEGINNER_" + name.split("DIALOG_SALVAGE_START_")[1]
@@ -63,7 +64,7 @@ func _ready():
 						rename_this_comms_to = "DIALOG_SALVAGE_START_MASTER_" + name.split("DIALOG_SALVAGE_START_")[1]
 					else:
 						rename_this_comms_to = "DIALOG_SALVAGE_START_NEW_" + name.split("DIALOG_SALVAGE_START_")[1]
-				if name.begins_with("DIALOG_SALVAGE_BYE_"):
+				elif name.begins_with("DIALOG_SALVAGE_BYE_"):
 					if stat > 6 and stat < 15:
 						rename_this_comms_to = "DIALOG_SALVAGE_BYE_BEGINNER_" + name.split("DIALOG_SALVAGE_BYE_")[1]
 					elif stat > 34 and stat < 50:
@@ -78,14 +79,49 @@ func _ready():
 		pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_conversation_UV",self,"VelocityPlus","VP_RING","broadcast_variations")
 		broadcast_variations = pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_RING","broadcast_variations",true)
 		if broadcast_variations:
-			poiTimeHours = (randi() % 2424) + 168
+			poiTimeHours = (random % 2424) + 168
 	elif name.begins_with("DIALOG_MINER_SEEN_"):
 		pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_conversation_UV",self,"VelocityPlus","VP_RING","broadcast_variations")
 		broadcast_variations = pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_RING","broadcast_variations",true)
 		if broadcast_variations:
-			poiTimeHours = (randi() % 2424) + 168
+			poiTimeHours = (random % 2424) + 168
 	elif name == "DIALOG_PIRATE_BUSINESS_DEAL":
 		pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_conversation_UV",self,"VelocityPlus","VP_RING","broadcast_variations")
 		broadcast_variations = pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_RING","broadcast_variations",true)
 		if broadcast_variations:
-			poiTimeHours = (randi() % 2424) + 168
+			poiTimeHours = (random % 2424) + 168
+	if importChildren and "DIALOG_SALVAGE_" in str(importChildren) and pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_RING","broadcast_variations",true):
+		var reconcat_names : PoolStringArray = PoolStringArray()
+		var reconcat_subnames : PoolStringArray = PoolStringArray()
+		for i in importChildren.get_name_count():
+			var nd : String = importChildren.get_name(i)
+			if nd.begins_with("DIALOG_SALVAGE_EXPOSE_"):
+				if (random % 74) + 6 < 16:
+					nd = "DIALOG_SALVAGE_EXPOSE_FAST_" + nd.split("DIALOG_SALVAGE_EXPOSE_")[1]
+			elif random % 2 == 0 and nd.begins_with("DIALOG_SALVAGE_"):
+				var stat : int = pointersVP.Achievements.__get_stat_data("stat:salvaged_ships")
+				if nd.begins_with("DIALOG_SALVAGE_START_"):
+					if stat > 6 and stat < 15:
+						nd = "DIALOG_SALVAGE_START_BEGINNER_" + nd.split("DIALOG_SALVAGE_START_")[1]
+					elif stat > 34 and stat < 50:
+						nd = "DIALOG_SALVAGE_START_EXPERIENCED_" + nd.split("DIALOG_SALVAGE_START_")[1]
+					elif stat > 49:
+						nd = "DIALOG_SALVAGE_START_MASTER_" + nd.split("DIALOG_SALVAGE_START_")[1]
+					else:
+						nd = "DIALOG_SALVAGE_START_NEW_" + nd.split("DIALOG_SALVAGE_START_")[1]
+				elif nd.begins_with("DIALOG_SALVAGE_BYE_"):
+					if stat > 6 and stat < 15:
+						nd = "DIALOG_SALVAGE_BYE_BEGINNER_" + nd.split("DIALOG_SALVAGE_BYE_")[1]
+					elif stat > 34 and stat < 50:
+						nd = "DIALOG_SALVAGE_BYE_EXPERIENCED_" + nd.split("DIALOG_SALVAGE_BYE_")[1]
+					elif stat > 49:
+						nd = "DIALOG_SALVAGE_BYE_MASTER_" + nd.split("DIALOG_SALVAGE_BYE_")[1]
+					else:
+						nd = "DIALOG_SALVAGE_BYE_NEW_" + nd.split("DIALOG_SALVAGE_BYE_")[1]
+			reconcat_names.append(nd)
+		for i in importChildren.get_subname_count():
+			reconcat_subnames.append(importChildren.get_subname(i))
+		var comp : String = reconcat_names.join("/")
+		if reconcat_subnames:
+			comp += ":" + reconcat_subnames.join(":")
+		importChildren = NodePath(comp)
