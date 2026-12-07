@@ -32,14 +32,18 @@
 extends "res://enceladus/CrewFaceOnEnceladus.gd"
 
 var vac_tex
-var vc:StreamTexture = StreamTexture.new()
+var vc : StreamTexture = StreamTexture.new()
+
+signal tick
 
 func _enter_tree():
 	vc.load_path = "res://VelocityPlus/CrewHider/vaccover.stex"
-	yield(CurrentGame.get_tree(),"idle_frame")
+	call_deferred("run")
+
+func run():
 	vac_tex = get_node_or_null("C/O/Face/Sprite").material.get_shader_param("mask")
 	
-	var pointersVP:HevLibPointers = ModLoader._savedObjects[0]
+	var pointersVP : HevLibPointers = ModLoader._savedObjects[0]
 	pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_hide_crew",self,"VelocityPlus","VP_CREW","hide_on_enceladus")
 	pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_hide_vac",self,"VelocityPlus","VP_CREW","hide_crew_suit")
 	vp_hide_crew(pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_CREW","hide_on_enceladus",false))
