@@ -31,10 +31,10 @@
 
 extends "res://ships/ship-ctrl.gd"
 
-func vp_enceladusprime_ship_toggles_UV(how:bool):
+func vp_enceladusprime_ship_toggles_UV(how : bool):
 	toggle_systems_at_enceladus = how
 
-var toggle_systems_at_enceladus:bool = false
+var toggle_systems_at_enceladus : bool = false
 
 
 const omsToggleCfg = "omstoggles.%s.%s"
@@ -44,16 +44,16 @@ func handleSystemToggles():
 	if not setup:
 		yield(self,"setup")
 	if not "omstoggles" in shipConfig.keys():
-		shipConfig["omstoggles"] = {}
-	var systems:Dictionary = getSystems()
+		shipConfig["omstoggles"] = Dictionary()
+	var systems : Dictionary = getSystems()
 	if systems:
 		for system in systems.keys():
-			var sys:Dictionary = systems[system]
+			var sys : Dictionary = systems[system]
 			if sys.togleable:
 				sys.ref.enabled = getConfig(omsToggleCfg % [system,sys.name],true)
 
 func _enter_tree():
-	var pointersVP_toggle_systems_at_enceladusprime:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP_toggle_systems_at_enceladusprime : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP_toggle_systems_at_enceladusprime.__subscribe_to_setting_change("vp_enceladusprime_ship_toggles_UV",self,"VelocityPlus","VP_SHIPS","toggle_systems_at_enceladus")
 	toggle_systems_at_enceladus = pointersVP_toggle_systems_at_enceladusprime.__get_value("VelocityPlus","VP_SHIPS","toggle_systems_at_enceladus",true)
 

@@ -31,24 +31,30 @@
 
 extends "res://enceladus/CrewBio.gd"
 
-var vp_agendalabel:bool = false
+var vp_agendalabel : bool = false
+
+var vp_agenda_header : Label = Label.new()
+var vp_agenda_label : Label = Label.new()
 
 func _enter_tree():
-	var pointersVP_crew_agenda_labels:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var grid : GridContainer = $Margin/HBoxContainer/VBoxContainer/HBoxContainer/GridContainer
+	vp_agenda_header.text = "VP_CREW_AGENDA"
+	vp_agenda_label.align = Label.ALIGN_RIGHT
+	grid.add_child(vp_agenda_header)
+	grid.add_child(vp_agenda_label)
+	var pointersVP_crew_agenda_labels : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP_crew_agenda_labels.__subscribe_to_setting_change("vp_agenda_labels_at_enceladus_UV",self,"VelocityPlus","VP_CREW","show_crew_agenda_at_enceladus")
 	vp_agendalabel = pointersVP_crew_agenda_labels.__get_value("VelocityPlus","VP_CREW","show_crew_agenda_at_enceladus",false)
 
-func vp_agenda_labels_at_enceladus_UV(how:bool):
+func vp_agenda_labels_at_enceladus_UV(how : bool):
 	vp_agendalabel = how
 
 func fillData():
 	.fillData()
-	var vp_agenda_header:Node = $Margin/HBoxContainer/VBoxContainer/HBoxContainer/GridContainer/AgendaLabel
-	var vp_agenda_label:Node = $Margin/HBoxContainer/VBoxContainer/HBoxContainer/GridContainer/Agenda
 	vp_agenda_header.visible = false
 	vp_agenda_label.visible = false
 	if vp_agendalabel:
-		var allagenda:Dictionary = CurrentGame.state.agenda
+		var allagenda : Dictionary = CurrentGame.state.agenda
 		for agenda in allagenda.keys():
 				if allagenda[agenda] == fullName:
 					vp_agenda_header.visible = true

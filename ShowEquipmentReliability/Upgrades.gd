@@ -31,74 +31,74 @@
 
 extends "res://enceladus/Upgrades.gd"
 
-var disable_when_false:PoolStringArray = PoolStringArray(["damageModel"])
-var disable_when_true:PoolStringArray = PoolStringArray()
+var disable_when_false : PoolStringArray = PoolStringArray(["damageModel"])
+var disable_when_true : PoolStringArray = PoolStringArray()
 
-func vp_upgrades_UV(how:bool):
+func vp_upgrades_UV(how : bool):
 	cfg_show_equipment_reliability = how
 
 func _enter_tree():
-	var pointersVP:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP.__subscribe_to_setting_change("vp_upgrades_UV",self,"VelocityPlus","VP_ENCELADUS","show_equipment_reliability")
 	cfg_show_equipment_reliability = pointersVP.__get_value("VelocityPlus","VP_ENCELADUS","show_equipment_reliability",true)
 
-var grace_item
+var grace_item : Node = null
 func preview(test, slot, system, item):
 	.preview(test, slot, system, item)
 	grace_item = item
 
-func previewShipSystem(slot,system,control=""):
-	.previewShipSystem(slot,system,control)
+func previewShipSystem(slot, system, control = ""):
+	.previewShipSystem(slot, system, control)
 	if slot == null or system is int or system is float:
 		mtbf_label.visible = false
 		return
 	yield(get_tree().create_timer(0.25),"timeout")
 	showReliabilityDisplay()
-var mtbf_label
+
+onready var mtbf : MarginContainer = MTBF_container.instance()
+onready var mtbf_label = mtbf.get_node("VBoxContainer/Label")
+
 const manual_container_path = NodePath("VB/WindowMargin/TabHintContainer/Window/UPGRADE_MANUAL")
-var MTBF_container:PackedScene = load("res://VelocityPlus/ShowEquipmentReliability/MTBF_container.tscn")
+var MTBF_container : PackedScene = load("res://VelocityPlus/ShowEquipmentReliability/MTBF_container.tscn")
 var vp_showequipmentreliabilityhandler_uinit : bool = false
 func _ready():
 	if vp_showequipmentreliabilityhandler_uinit:
 		ModLoader._savedObjects[0].log_double_load_error(get_script().resource_path)
 	vp_showequipmentreliabilityhandler_uinit = true
-	var mtbf:Node = MTBF_container.instance()
 	get_node(manual_container_path).add_child(mtbf)
-	mtbf_label = mtbf.get_node("VBoxContainer/Label")
 
-var cfg_show_equipment_reliability:bool = true
+var cfg_show_equipment_reliability : bool = true
 func showReliabilityDisplay():
 	if cfg_show_equipment_reliability:
 		if grace_item == null:
 			mtbf_label.visible = false
 			return
-		var itemContainer:Node = grace_item
-		var system:String = itemContainer.system
-		var vp:Viewport = $VB/WindowMargin/TabHintContainer/Window/UPGRADE_SIMULATION/VP/Contain1/Viewport
-		var n:Node = vp.find_node("*_" + itemContainer.system, true, false)
-		if n == null and "nameOverride" in itemContainer and itemContainer.nameOverride != "":
-			n = vp.find_node("*_" + itemContainer.nameOverride, true, false)
+		var system : String = grace_item.system
+		var vp : Viewport = $VB/WindowMargin/TabHintContainer/Window/UPGRADE_SIMULATION/VP/Contain1/Viewport
+		var n : Node = vp.find_node("*_" + grace_item.system, true, false)
+		if n == null and "nameOverride" in grace_item and grace_item.nameOverride != "":
+			n = vp.find_node("*_" + grace_item.nameOverride, true, false)
 		if n == null or n is InstancePlaceholder:
 			mtbf_label.visible = false
 			return
 		grace_item = null
 		
 		
-		var enabled:bool = true
-		var damagePropertyExists:bool = false
-		var txt:String = ""
+		var enabled : bool = true
+		var damagePropertyExists : bool = false
+		var txt : String = ""
 		
 		if "weaponPath" in n:
-			var path:String = str(n.weaponPath)
+			var path : String = str(n.weaponPath)
 			if path:
-				var sysname:String = n.systemName
-				var split:PoolStringArray = path.split(sysname)
+				var sysname : String = n.systemName
+				var split : PoolStringArray = path.split(sysname)
 				if split.size() > 1:
 					path = split[1].trim_prefix("/")
 				n = n.get_node(path)
 		
 		for p in n.get_property_list():
-			var propertyName:String = p.name
+			var propertyName : String = p.name
 			if enabled:
 				if propertyName in disable_when_false:
 					if n.get(propertyName) == false:
@@ -110,49 +110,49 @@ func showReliabilityDisplay():
 			if enabled:
 				if propertyName.begins_with("damage") and propertyName.ends_with("Capacity"):
 					damagePropertyExists = true
-					var nm:String = propertyName.substr(6, propertyName.length() - 8)
-					var units:String = ""
-					var factor:float = 1
+					var nm : String = propertyName.substr(6, propertyName.length() - 8)
+					var units : String = ""
+					var factor : float = 1.0
 					match propertyName:
 						"damageWearCapacity":
 							nm = "MTBF at 100% stress"
 							units = "h"
-							factor = 1 / 3600.0
+							factor = 1.0 / 3600.0
 						"damageBentCapacity":
 							nm = "Bend resilience"
 							units = "kN"
-							factor = 1 / 1000.0
+							factor = 1.0 / 1000.0
 						"damageChokeCapacity":
 							nm = "Choke resilience"
 							units = "kN"
-							factor = 1 / 1000.0
+							factor = 1.0 / 1000.0
 						
 						# Mass driver and Mike specifics
 						"damageFocusCapacity":
 							nm = "Thermal resilience"
 							units = "MJ"
-							factor = 1 / 1000.0
+							factor = 1.0 / 1000.0
 						
 						# Laser specifics
 						"damagePumpDamageCapacity":
 							nm = "Short-circuit resilience"
 							units = "MJ"
-							factor = 1 / 1000000.0
+							factor = 1.0 / 1000000.0
 						
 						# These aren't visible in the game right now, because
 						# you can't buy / customize computers.
 						"damageSensorsCapacity":
 							nm = "Impact resilience"
 							units = "kN"
-							factor = 1 / 1000.0
+							factor = 1.0 / 1000.0
 						"damageShortCircuitCapacity":
 							nm = "Short-circuit resilience"
 							units = "MJ"
-							factor = 1 / 1000000.0
+							factor = 1.0 / 1000000.0
 						"damageOverheatCapacity":
 							nm = "Thermal resilience"
 							units = "MJ"
-							factor = 1 / 1000000.0
+							factor = 1.0 / 1000000.0
 
 						# Neither are these (reactor != reactor core).
 						"damageRodsCapacity":
@@ -161,11 +161,11 @@ func showReliabilityDisplay():
 						"damageLeakCapacity":
 							nm = "Impact resilience"
 							units = "kN"
-							factor = 1 / 1000.0
+							factor = 1.0 / 1000.0
 						"damageTurbineCapacity":
 							nm = "Thermal resilience"
 							units = "MJ"
-							factor = 1 / 1000000.0
+							factor = 1.0 / 1000000.0
 						
 						# Also fusion reactor damage
 						"damageCoilsCapacity":
@@ -174,11 +174,11 @@ func showReliabilityDisplay():
 						"damageCoolantCapacity":
 							nm = "Impact resilience"
 							units = "kN"
-							factor = 1 / 1000.0
+							factor = 1.0 / 1000.0
 						"damageLaserCapacity":
 							nm = "Thermal resilience"
 							units = "MJ"
-							factor = 1 / 1000000.0
+							factor = 1.0 / 1000000.0
 						
 					txt += "\n%s: %s %s" % [nm, formatFloat(n.get(propertyName) * factor), units]
 		if enabled and damagePropertyExists:
@@ -186,9 +186,9 @@ func showReliabilityDisplay():
 			mtbf_label.visible = true
 		else:
 			mtbf_label.visible = false
-func formatFloat(f):
+func formatFloat(f : float):
 	# Format without unneeded decimals
-	var s:String = "%f" % f
+	var s : String = "%f" % f
 	while "." in s and (s.ends_with("0") or s.ends_with(".")):
 		s = s.substr(0, s.length() - 1)
 	return s

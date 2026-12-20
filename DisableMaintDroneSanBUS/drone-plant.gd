@@ -31,16 +31,16 @@
 
 extends "res://weapons/drone-plant.gd"
 
-var baseSanbus:bool = true
+var baseSanbus : bool = true
 
-var allowed_to:bool = true
+var allowed_to : bool = true
 
 func _enter_tree():
 	if droneFunction == "repair":
 		baseSanbus = sanbus
-		var pointersVPEMP:HevLibPointers = ModLoader._savedObjects[0]
+		var pointersVPEMP : HevLibPointers = ModLoader._savedObjects[0]
 		pointersVPEMP.ConfigDriver.__subscribe_to_setting_change("vp_repairnosanbus_UV",self,"VelocityPlus","VP_SHIPS","disable_maint_sanbus")
 		allowed_to = pointersVPEMP.ConfigDriver.__get_value("VelocityPlus","VP_SHIPS","disable_maint_sanbus",false)
 
-func vp_repairnosanbus_UV(how:bool):
+func vp_repairnosanbus_UV(how : bool):
 	sanbus = false if how else baseSanbus

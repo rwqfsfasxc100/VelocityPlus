@@ -32,14 +32,14 @@
 extends "res://ships/ship-ctrl.gd"
 
 func _enter_tree():
-	var pointersVP_disable_pilot_auto_adrenaline:HevLibPointers = ModLoader._savedObjects[0]
+	var pointersVP_disable_pilot_auto_adrenaline : HevLibPointers = ModLoader._savedObjects[0]
 	pointersVP_disable_pilot_auto_adrenaline.ConfigDriver.__subscribe_to_setting_change("vp_disable_pilot_adrenaline_UV",self,"VelocityPlus","VP_CREW","pilots_disable_adrenaline")
 	prevent_adrenaline = pointersVP_disable_pilot_auto_adrenaline.ConfigDriver.__get_value("VelocityPlus","VP_CREW","pilots_disable_adrenaline",false)
 
-func vp_disable_pilot_adrenaline_UV(how:bool):
+func vp_disable_pilot_adrenaline_UV(how : bool):
 	prevent_adrenaline = how
 
-var prevent_adrenaline:bool = false
+var prevent_adrenaline : bool = false
 
 func handlePilotAdrenaline(delta):
 	if prevent_adrenaline:

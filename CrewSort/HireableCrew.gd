@@ -31,44 +31,44 @@
 
 extends "res://enceladus/HireableCrew.gd"
 
-var vp_crewwsort_sort_mode:int = 4
-var vp_crewsort_dir:int = 0
+var vp_crewwsort_sort_mode : int = 4
+var vp_crewsort_dir : int = 0
 
 var vp_omsdisplayexpansionlogcheck_uinit : bool = false
 func _ready():
 	if vp_omsdisplayexpansionlogcheck_uinit:
 		ModLoader._savedObjects[0].log_double_load_error(get_script().resource_path)
 	vp_omsdisplayexpansionlogcheck_uinit = true
-	var pointersVP_crew_sort:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP_crew_sort : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP_crew_sort.__subscribe_to_setting_change("vp_crewsort_UV",self,"VelocityPlus","VP_CREW","hire_crew_sort_method")
 	pointersVP_crew_sort.__subscribe_to_setting_change("vp_crewsortorder_UV",self,"VelocityPlus","VP_CREW","hire_crew_sort_direction")
 	vp_crewwsort_sort_mode = pointersVP_crew_sort.__get_value("VelocityPlus","VP_CREW","hire_crew_sort_method",4)
 	vp_crewsort_dir = pointersVP_crew_sort.__get_value("VelocityPlus","VP_CREW","hire_crew_sort_direction",0)
 
-func vp_crewsort_UV(how:int):
+func vp_crewsort_UV(how : int):
 	vp_crewwsort_sort_mode = how
 	fillCrew()
 
-func vp_crewsortorder_UV(how:int):
+func vp_crewsortorder_UV(how : int):
 	vp_crewsort_dir = how
 	fillCrew()
 
 func fillCrew():
 	.fillCrew()
-	var crewNode:VBoxContainer = $Scroll/Items
+	var crewNode : VBoxContainer = $Scroll/Items
 	if vp_crewwsort_sort_mode > 0:
-		var crewNodes:Array = crewNode.get_children()
+		var crewNodes : Array = crewNode.get_children()
 		crewNodes.sort_custom(self,"sort_crew_by")
 		for i in crewNodes.size():
 			crewNode.move_child(crewNodes[i],i)
 
-func sort_crew_by(a:MarginContainer,b:MarginContainer):
-	var ao:String = a.occupation
-	var ap:float = a.salary
-	var ae:float = (a.experience + a.talent) / 2.0
-	var bo:String = b.occupation
-	var bp:float = b.salary
-	var be:float = (b.experience + b.talent) / 2.0
+func sort_crew_by(a : MarginContainer, b : MarginContainer):
+	var ao : String = a.occupation
+	var ap : float = a.salary
+	var ae : float = (a.experience + a.talent) / 2.0
+	var bo : String = b.occupation
+	var bp : float = b.salary
+	var be : float = (b.experience + b.talent) / 2.0
 	if vp_crewwsort_sort_mode == 1:
 		if ap != bp:
 			return ap > bp if vp_crewsort_dir else ap < bp

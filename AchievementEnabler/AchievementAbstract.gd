@@ -31,16 +31,16 @@
 
 extends "res://achievement/AchivementAbstract.gd"
 
-var enable_achievements:bool = false
-var enable_leaderboards:bool = false
-var cheetah:bool = false
+var enable_achievements : bool = false
+var enable_leaderboards : bool = false
+var cheetah : bool = false
 
 var vp_achievementpermitter_uinit : bool = false
 func _ready():
 	if vp_achievementpermitter_uinit:
 		ModLoader._savedObjects[0].log_double_load_error(get_script().resource_path)
 	vp_achievementpermitter_uinit = true
-	var pointers:HevLibPointers = ModLoader._savedObjects[0]
+	var pointers : HevLibPointers = ModLoader._savedObjects[0]
 	pointers.ConfigDriver.__subscribe_to_setting_change("vp_achievements_UV",self,"VelocityPlus","VP_ENCELADUS","enable_achievements")
 	pointers.ConfigDriver.__subscribe_to_setting_change("vp_leaderboards_UV",self,"VelocityPlus","VP_ENCELADUS","enable_leaderboards")
 	pointers.ConfigDriver.__subscribe_to_setting_change("vp_cheetah_UV",self,"VelocityPlus","VP_ENCELADUS","enable_achievements_on_cheated_saves")
@@ -48,13 +48,13 @@ func _ready():
 	vp_leaderboards_UV(pointers.ConfigDriver.__get_value("VelocityPlus","VP_ENCELADUS","enable_leaderboards",false))
 	vp_cheetah_UV(pointers.ConfigDriver.__get_value("VelocityPlus","VP_ENCELADUS","enable_achievements_on_cheated_saves",false))
 
-func vp_achievements_UV(how:bool):
+func vp_achievements_UV(how : bool):
 	enable_achievements = how
 
-func vp_leaderboards_UV(how:bool):
+func vp_leaderboards_UV(how : bool):
 	enable_leaderboards = how
 
-func vp_cheetah_UV(how:bool):
+func vp_cheetah_UV(how : bool):
 	cheetah = false if how else CurrentGame.cheetah
 
 func validateStatAchievements():
@@ -64,13 +64,16 @@ func validateStatAchievements():
 			if k.begins_with("stat:"):
 				var stat = k.trim_prefix("stat:")
 				var v = achivements[k]
+				if not stat in statsTypeFloat:
+					v = int(v)
 				Debug.l("Validating stat %s to %s" % [stat, v])
 				emit_signal("stat", stat, v)
+				checkStatAchievementUnlock(stat, v)
 
-func setStat(stat:String, to)->void :
+func setStat(stat : String, to) -> void:
 	CurrentGame.checkGameState()
 	if enable_achievements and not cheetah:
-		var skey = "stat:%s" % stat
+		var skey : String = "stat:%s" % stat
 		var pv = achivements.get(skey, 0)
 		if to > pv:
 			emit_signal("stat", stat, to)
@@ -79,7 +82,7 @@ func setStat(stat:String, to)->void :
 			saveToFile()
 		
 
-func achive(what)->void :
+func achive(what) -> void :
 	if not (what in achievementRarity):
 		Debug.l("Illegal achivement %s" % what)
 		return 
@@ -93,7 +96,7 @@ func achive(what)->void :
 			if not CurrentGame.isDemo():
 				emit_signal("achived", what)
 
-func updateLeaderboard(board: String, value: int):
+func updateLeaderboard(board : String, value : int):
 	CurrentGame.checkGameState()
 	if enable_leaderboards and not CurrentGame.cheetah:
 		if not callIfCan("updateLeaderboard", [board, value]):

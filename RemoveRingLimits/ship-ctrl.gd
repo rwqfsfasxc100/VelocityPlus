@@ -32,26 +32,26 @@
 extends "res://ships/ship-ctrl.gd"
 
 func _enter_tree():
-	var pointersVP_remove_ring_limits:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP_remove_ring_limits : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP_remove_ring_limits.__subscribe_to_setting_change("vp_update_wv",self,"VelocityPlus","VP_RING","remove_max_speed_limit")
 	pointersVP_remove_ring_limits.__subscribe_to_setting_change("vp_update_exit_left",self,"VelocityPlus","VP_RING","allow_exit_of_ring_to_the_left")
 	pointersVP_remove_ring_limits.__subscribe_to_setting_change("vp_update_exit_right",self,"VelocityPlus","VP_RING","allow_exit_of_ring_to_the_right")
-	var cfg:Dictionary = pointersVP_remove_ring_limits.__get_config("VelocityPlus").get("VP_RING",{})
+	var cfg : Dictionary = pointersVP_remove_ring_limits.__get_config("VelocityPlus").get("VP_RING",{})
 	vp_update_wv(cfg.get("remove_max_speed_limit",true))
 	vp_update_exit_left(cfg.get("allow_exit_of_ring_to_the_left",true))
 	vp_update_exit_right(cfg.get("allow_exit_of_ring_to_the_right",true))
 
-var goLeft:bool = true
-var goRight:bool = true
-var goFast:bool = true
+var goLeft : bool = true
+var goRight : bool = true
+var goFast : bool = true
 
-func vp_update_wv(how:bool):
+func vp_update_wv(how : bool):
 	goFast = !how
 
-func vp_update_exit_left(how:bool):
+func vp_update_exit_left(how : bool):
 	goLeft = !how
 
-func vp_update_exit_right(how:bool):
+func vp_update_exit_right(how : bool):
 	goRight = !how
 
 func isInEscapeCondition():

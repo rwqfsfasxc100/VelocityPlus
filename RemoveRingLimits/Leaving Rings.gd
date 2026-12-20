@@ -31,40 +31,40 @@
 
 extends "res://hud/Leaving Rings.gd"
 
-var goLeft:bool = true
-var goRight:bool = true
+var goLeft : bool = true
+var goRight : bool = true
 
-var baseWarnVelocity:float = 0.0
+var baseWarnVelocity : float = 0.0
 
-func vp_update_wv(how:bool):
+func vp_update_wv(how : bool):
 	warnVelocity = INF if how else baseWarnVelocity
 
-func vp_update_exit_left(how:bool):
+func vp_update_exit_left(how : bool):
 	goLeft = !how
 
-func vp_update_exit_right(how:bool):
+func vp_update_exit_right(how : bool):
 	goRight = !how
 
 func _init():
 	if CurrentGame:
 		baseWarnVelocity = warnVelocity
-		var pointersVPRingEdgeRemoval:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+		var pointersVPRingEdgeRemoval : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 		pointersVPRingEdgeRemoval.__subscribe_to_setting_change("vp_update_wv",self,"VelocityPlus","VP_RING","remove_max_speed_limit")
 		pointersVPRingEdgeRemoval.__subscribe_to_setting_change("vp_update_exit_left",self,"VelocityPlus","VP_RING","allow_exit_of_ring_to_the_left")
 		pointersVPRingEdgeRemoval.__subscribe_to_setting_change("vp_update_exit_right",self,"VelocityPlus","VP_RING","allow_exit_of_ring_to_the_right")
-		var cfg:Dictionary = pointersVPRingEdgeRemoval.__get_config("VelocityPlus").get("VP_RING",{})
+		var cfg : Dictionary = pointersVPRingEdgeRemoval.__get_config("VelocityPlus").get("VP_RING",{})
 		vp_update_wv(cfg.get("remove_max_speed_limit",true))
 		vp_update_exit_left(cfg.get("allow_exit_of_ring_to_the_left",true))
 		vp_update_exit_right(cfg.get("allow_exit_of_ring_to_the_right",true))
 		visible = true
 
-func _process(delta):
+func _process(delta : float):
 	if not is_visible_in_tree():
 		return 
-	if Tool.claim(ship):
-		var v:float = CurrentGame.globalCoords(ship.global_position).x
-		var leftMost:bool = false
-		var rightMost:bool = false
+	if Tool.claim(ship) and ship.isPlayerControlled():
+		var v : float = CurrentGame.globalCoords(ship.global_position).x
+		var leftMost : bool = false
+		var rightMost : bool = false
 		if goRight and v > 3.005e+07:
 			rightMost = true
 		if goLeft and v < 10000:

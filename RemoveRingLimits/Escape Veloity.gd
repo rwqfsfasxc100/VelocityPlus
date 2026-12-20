@@ -31,13 +31,13 @@
 
 extends "res://hud/Escape Veloity.gd"
 
-var baseWarnVelocity:float = 0.0
-func vp_escape_UV(how:bool):
+var baseWarnVelocity : float = 0.0
+func vp_escape_UV(how : bool):
 	warnVelocity = INF if how else baseWarnVelocity
 
 func _init():
 	if CurrentGame:
 		baseWarnVelocity = warnVelocity
-		var pointersVPEscapeWarnVelocityOverride:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+		var pointersVPEscapeWarnVelocityOverride : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 		pointersVPEscapeWarnVelocityOverride.__subscribe_to_setting_change("vp_escape_UV",self,"VelocityPlus","VP_RING","remove_max_speed_limit")
 		vp_escape_UV(pointersVPEscapeWarnVelocityOverride.__get_value("VelocityPlus","VP_RING","remove_max_speed_limit",true))

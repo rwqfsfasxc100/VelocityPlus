@@ -1,3 +1,10 @@
+[1.8.6]
+
+1=* Added an implementation of the legacy SalaryAlert mod, with some heavy performance improvements and a visual upgrade with an animation on the button.
+2=* Fixed stat unlocking not having reflected the change that converted them into integers for stats not marked as needing a float.
+3=* Optimized resource loading with direct extension paths.
+4=* Crew agenda list now does not rely on a scene extension
+
 [1.8.5]
 
 1=* Fixed issues caused by unobtainable ships being attempted to be removed from the starting ship selection despite never being added

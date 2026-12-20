@@ -30,18 +30,18 @@
 # [/license]
 
 extends "res://enceladus/Tuning.gd"
-func vp_tuning_UV(how:bool):
+func vp_tuning_UV(how : bool):
 	toggle_systems_at_enceladus = how
 
-var toggle_systems_at_enceladus:bool = true
+var toggle_systems_at_enceladus : bool = true
 const omsToggleCfg = "omstoggles.%s.%s"
-onready var systemLabel:PackedScene = load("res://VelocityPlus/ToggleSystemsAtEnceladus/EnabledSystem.tscn")
-onready var systemTitle:PackedScene = load("res://VelocityPlus/ToggleSystemsAtEnceladus/EnabledItems.tscn")
+onready var systemLabel : PackedScene = load("res://VelocityPlus/ToggleSystemsAtEnceladus/EnabledSystem.tscn")
+onready var systemTitle : PackedScene = load("res://VelocityPlus/ToggleSystemsAtEnceladus/EnabledItems.tscn")
 
 func fillTuneableSystems():
 	.fillTuneableSystems()
 	if toggle_systems_at_enceladus:
-		var node = get_node(itemsNodePath)
+		var node : Node = get_node(itemsNodePath)
 		if Tool.claim(ship):
 			if not ship.setup:
 				yield(ship,"setup")
@@ -50,28 +50,28 @@ func fillTuneableSystems():
 				ship.shipConfig["omstoggles"] = {}
 			node.add_child(systemTitle.instance())
 			for system in systems.keys():
-				var sys:Dictionary = systems[system]
-				var vname:String = sys.name
+				var sys : Dictionary = systems[system]
+				var vname : String = sys.name
 				if sys.togleable:
 					var pos = null
 					if "position" in sys.ref:
 						pos = ship.get_path_to(sys.ref)
-					var current:bool = ship.getConfig(omsToggleCfg % [system,vname],true)
-					ship.setConfig(omsToggleCfg % [system,vname],current)
-					var label:VBoxContainer = systemLabel.instance()
+					var current : bool = ship.getConfig(omsToggleCfg % [system, vname], true)
+					ship.setConfig(omsToggleCfg % [system, vname], current)
+					var label : VBoxContainer = systemLabel.instance()
 					label.tuningItem = vname
 					label.tune = current
-					label.connect("value_changed",self,"handleOMSToggle",[system,vname,pos])
+					label.connect("value_changed",self,"handleOMSToggle",[system, vname, pos])
 					node.add_child(label)
 			Tool.release(ship)
 	yield(get_tree(),"idle_frame")
 	set_draw(false,false)
 
-func handleOMSToggle(how,opt,system,pos):
+func handleOMSToggle(how, opt : String, system : String, pos):
 	descriptionLabel.text = ""
-	var ps = CurrentGame.getPlayerShip()
-	var current:bool = ps.getConfig(omsToggleCfg % [opt,system],true)
-	ps.setConfig(omsToggleCfg % [opt,system],how)
+	var ps : RigidBody2D = CurrentGame.getPlayerShip()
+	var current : bool = ps.getConfig(omsToggleCfg % [opt, system], true)
+	ps.setConfig(omsToggleCfg % [opt, system], how)
 	testProtocol = "hide"
 	ship.forceHud = false
 	ship.preheat = false
@@ -79,7 +79,7 @@ func handleOMSToggle(how,opt,system,pos):
 	ship.autopilotComfort = false
 	ship.autopilotComfortEnabled = false
 	ship.autopilot = false
-	camera.zoom = Vector2(1, 1)
+	camera.zoom = Vector2.ONE
 	shipParams.visible = false
 	charts.visible = false
 	lidar.visible = false
@@ -91,10 +91,10 @@ func handleOMSToggle(how,opt,system,pos):
 		Tool.deferCallInPhysics(self, "addShip")
 	set_draw(true,true,pos)
 
-onready var tex_rect = $VB/WindowMargin/Window/VP/TextureRect
+onready var tex_rect : TextureRect = $VB/WindowMargin/Window/VP/TextureRect
 
 func _enter_tree():
-	var pointersVP:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP.__subscribe_to_setting_change("vp_tuning_UV",self,"VelocityPlus","VP_SHIPS","toggle_systems_at_enceladus")
 	toggle_systems_at_enceladus = pointersVP.__get_value("VelocityPlus","VP_SHIPS","toggle_systems_at_enceladus",true)
 
@@ -107,9 +107,9 @@ func _ready():
 
 func tuningChanged(system, type, to, protocol):
 	.tuningChanged(system, type, to, protocol)
-	set_draw(false,false)
+	set_draw(false, false)
 
-func set_draw(how,object_position,obj = null):
+func set_draw(how, object_position, obj = null):
 	if tex_rect.do_draw != how or ((tex_rect.obj_pos or object_position) and obj != tex_rect.obj):
 		tex_rect.obj_pos = object_position
 		tex_rect.obj = obj

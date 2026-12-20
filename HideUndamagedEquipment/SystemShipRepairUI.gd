@@ -31,35 +31,32 @@
 
 extends "res://enceladus/SystemShipRepairUI.gd"
 
-var hide_unrepairable_equipment:bool = true
-var allow_hide:bool = true
+var hide_unrepairable_equipment : bool = true
+var allow_hide : bool = true
 
 func _enter_tree():
-	var pointersVP:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP.__subscribe_to_setting_change("vp_ssru_UV",self,"VelocityPlus","VP_ENCELADUS","hide_unrepairable_equipment")
 	hide_unrepairable_equipment = pointersVP.__get_value("VelocityPlus","VP_ENCELADUS","hide_unrepairable_equipment",true)
 
-func vp_ssru_UV(how:bool):
+func vp_ssru_UV(how : bool):
 	hide_unrepairable_equipment = how
 
 func updateStatuses():
 	.updateStatuses()
 	if hide_unrepairable_equipment and allow_hide:
-		var was_visible:bool = visible
+		var was_visible : bool = visible
 		visible = system.status < 99.5
 		if was_visible != visible:
 			handleFocuses()
 
 func handleFocuses():
-	var focused = false
 	if visible:
 		fixButton.call_deferred("grab_focus")
-		focused = true
+		return
 	else:
 		for b in get_parent().get_children():
 			if b.visible:
 				b.fixButton.grab_focus()
-				focused = true
-				break
-	if not focused:
-		get_node("../../../../Control/Autorepairs/PanelContainer/Buttons/Autorepairs").grab_focus()
+				return
+	get_node("../../../../Control/Autorepairs/PanelContainer/Buttons/Autorepairs").grab_focus()

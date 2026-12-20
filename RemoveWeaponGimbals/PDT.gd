@@ -31,13 +31,13 @@
 
 extends "res://ships/modules/PDT.gd"
 
-var default_gimbal_limit:float = 0.0
+var default_gimbal_limit : float = 0.0
 
 func _enter_tree():
 	default_gimbal_limit = gimbalLimit
-	var pointersVP_gimbal_remover:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP_gimbal_remover : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP_gimbal_remover.__subscribe_to_setting_change("vp_gimbal_remover_UV",self,"VelocityPlus","VP_SHIPS","disable_gimballed_and_turreted_weapons")
 	vp_gimbal_remover_UV(pointersVP_gimbal_remover.__get_value("VelocityPlus","VP_SHIPS","disable_gimballed_and_turreted_weapons",false))
 
-func vp_gimbal_remover_UV(how:bool):
+func vp_gimbal_remover_UV(how : bool):
 	gimbalLimit = 0.0 if how else default_gimbal_limit

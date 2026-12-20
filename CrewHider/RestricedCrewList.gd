@@ -35,18 +35,18 @@ signal drawn_crew
 
 func _enter_tree():
 	yield(self,"drawn_crew")
-	var pointersVP:HevLibPointers = ModLoader._savedObjects[0]
+	var pointersVP : HevLibPointers = ModLoader._savedObjects[0]
 	pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_hide_crew",self,"VelocityPlus","VP_CREW","hide_in_OMS")
 	pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_hide_vac",self,"VelocityPlus","VP_CREW","hide_crew_suit")
 	vp_hide_crew(pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_CREW","hide_in_OMS",false))
 	vp_hide_vac(pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_CREW","hide_crew_suit",false))
 
-func vp_hide_crew(how:bool):
+func vp_hide_crew(how : bool):
 	visible = !how
 
-func vp_hide_vac(how:bool):
+func vp_hide_vac(how : bool):
 	for i in list.get_children():
-		var vac:Node2D = i.get_node_or_null(NodePath("C/O/Vac"))
+		var vac : Node2D = i.get_node_or_null(NodePath("C/O/Vac"))
 		if vac:
 			vac.visible = !how
 

@@ -1876,6 +1876,14 @@ const TRANSLATIONS = {
 		"VP_ALLOW_START_WITH_INACCESSIBLE_SHIP_DESC": {
 			"string": "Exposes ships not usually player-accessible or player-flyable to the start list.\n\nWARNING: These ships are not guaranteed to work at all, and may or may not break at any point.",
 			"version_hash": 768059211
+		},
+		"VP_CREW_SALARY_ALERT": {
+			"string": "Crew salary alert",
+			"version_hash": 2117807322
+		},
+		"VP_CREW_SALARY_ALERT_DESC": {
+			"string": "Causes the crew button to flash red if any crew are yet to be paid.",
+			"version_hash": 3140626635
 		}
 	},
 	"uk_UA": {

@@ -31,7 +31,7 @@
 
 extends "res://ships/ship-ctrl.gd"
 
-var pointersVP_show_neg_depth:HevLibPointers
+var pointersVP_show_neg_depth : HevLibPointers
 func _enter_tree():
 	pointersVP_show_neg_depth = ModLoader._savedObjects[0]
 	pointersVP_show_neg_depth.ConfigDriver.__establish_connection("vp_show_negative_depth_UV",self)
@@ -41,10 +41,8 @@ func vp_show_negative_depth_UV():
 	if pointersVP_show_neg_depth:
 		show_neg_depth = pointersVP_show_neg_depth.ConfigDriver.__get_value("VelocityPlus","VP_RING","display_negative_depth",true)
 
-var show_neg_depth = false
+var show_neg_depth : bool = false
 func sensorGet(sensor):
 	if show_neg_depth and sensor == "diveDepth":
-		if show_neg_depth:
-			var depth = CurrentGame.globalCoords(global_position).x / 10000 - 1.0
-			return depth
+		return CurrentGame.globalCoords(global_position).x / 10000 - 1.0
 	return .sensorGet(sensor)

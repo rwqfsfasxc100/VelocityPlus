@@ -31,9 +31,8 @@
 
 extends "res://comms/ConversationPlayer.gd"
 
-func vp_conversation_UV(how:bool):
+func vp_conversation_UV(how : bool):
 	broadcast_variations = how
-
 
 var broadcast_variations : bool = true
 var vp_varbroadcastshandler_uinit : bool = false

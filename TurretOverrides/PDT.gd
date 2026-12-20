@@ -31,10 +31,10 @@
 
 extends "res://ships/modules/PDT.gd"
 
-var default_fire_mode:bool = true
-var default_fire_action:String = ""
+var default_fire_mode : bool = true
+var default_fire_action : String = ""
 
-var wp
+var wp : Node = null
 
 enum{
 	VP_TURRET_OVERRIDE_FIRE,
@@ -51,19 +51,19 @@ func _enter_tree():
 		wp = get_node_or_null(weaponPath)
 		if wp:
 			default_fire_action = wp.command
-	var pointersVP_turret_overrides:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP_turret_overrides : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP_turret_overrides.__subscribe_to_setting_change("vp_turret_toggle_UV",self,"VelocityPlus","VP_SHIPS","override_turret_autofire")
 	pointersVP_turret_overrides.__subscribe_to_setting_change("vp_turret_mode_UV",self,"VelocityPlus","VP_SHIPS","override_turret_mode")
 	do_change_mode = pointersVP_turret_overrides.__get_value("VelocityPlus","VP_SHIPS","override_turret_autofire",false)
 	autofire_type = pointersVP_turret_overrides.__get_value("VelocityPlus","VP_SHIPS","override_turret_mode",VP_TURRET_OVERRIDE_NOFIRE)
 
-var do_change_mode:bool = false
-var autofire_type:int = VP_TURRET_OVERRIDE_NOFIRE
+var do_change_mode : bool = false
+var autofire_type : int = VP_TURRET_OVERRIDE_NOFIRE
 
-func vp_turret_toggle_UV(how:bool):
+func vp_turret_toggle_UV(how : bool):
 	do_change_mode = how
 
-func vp_turret_mode_UV(how:int):
+func vp_turret_mode_UV(how : int):
 	autofire_type = how
 
 func vp_turretfixer_UV():

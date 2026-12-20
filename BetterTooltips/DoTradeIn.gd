@@ -34,19 +34,19 @@ extends "res://enceladus/DoTradeIn.gd"
 # https://git.kodera.pl/games/delta-v/-/issues/5284
 
 func _enter_tree():
-	var pointersVP:HevLibPointers = ModLoader._savedObjects[0]
+	var pointersVP : HevLibPointers = ModLoader._savedObjects[0]
 	pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_tradetooltip_UV",self,"VelocityPlus","VP_ENCELADUS","extra_tooltips")
 	showVPToolTips = pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_ENCELADUS","extra_tooltips",true)
 
-func vp_tradetooltip_UV(how:bool):
+func vp_tradetooltip_UV(how : bool):
 	showVPToolTips = how
 
-var showVPToolTips:bool = true
+var showVPToolTips : bool = true
 
-var showVPToolTipsOld:bool = true
-var oldDisabled:bool = false
+var showVPToolTipsOld : bool = true
+var oldDisabled : bool = false
 
-func _physics_process(delta: float) -> void:
+func _physics_process(delta : float) -> void:
 	if disabled != oldDisabled and showVPToolTips:
 		if disabled:
 			hint_tooltip = "DKB_DEALER_TRADE_IN_MAINT"

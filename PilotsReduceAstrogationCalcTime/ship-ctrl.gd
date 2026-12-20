@@ -32,7 +32,7 @@
 extends "res://ships/ship-ctrl.gd"
 
 func _enter_tree():
-	var pointersVP_pilots_reduce_astro_calc_time:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP_pilots_reduce_astro_calc_time : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP_pilots_reduce_astro_calc_time.__subscribe_to_setting_change("vp_do_reduce_calc_UV",self,"VelocityPlus","VP_CREW","pilots_reduce_astro_calculations")
 	pointersVP_pilots_reduce_astro_calc_time.__subscribe_to_setting_change("vp_min_time_UV",self,"VelocityPlus","VP_CREW","minimum_astrogation_time")
 	pointersVP_pilots_reduce_astro_calc_time.__subscribe_to_setting_change("vp_max_time_UV",self,"VelocityPlus","VP_CREW","maximum_astrogation_time")
@@ -50,39 +50,38 @@ func _ready():
 	vp_modify_crew_skill()
 	CurrentGame.connect("xpChanged",self,"vp_modify_crew_skill")
 
-var vp_do_reduce_calc:bool = true
-var vp_min_time:float = 3.0
-var vp_max_time:float = 10.0
-var vp_skill_bias:float = 0.3
+var vp_do_reduce_calc : bool = true
+var vp_min_time : float = 3.0
+var vp_max_time : float = 10.0
+var vp_skill_bias : float = 0.3
 
-func vp_do_reduce_calc_UV(how:bool):
+func vp_do_reduce_calc_UV(how : bool):
 	vp_do_reduce_calc = how
 	vp_modify_crew_skill()
 
-func vp_min_time_UV(how:float):
+func vp_min_time_UV(how : float):
 	vp_min_time = how
 	vp_modify_crew_skill()
 
-func vp_max_time_UV(how:float):
+func vp_max_time_UV(how : float):
 	vp_max_time = how
 	vp_modify_crew_skill()
 
-func vp_skill_bias_UV(how:float):
+func vp_skill_bias_UV(how : float):
 	vp_skill_bias = how
 	vp_modify_crew_skill()
 
 func vp_modify_crew_skill():
 	if vp_do_reduce_calc:
-		var education:float = 0.0
-		var experience:float = 0.0
+		var education : float = 0.0
+		var experience : float = 0.0
 		for crew in CurrentGame.getCurrentlyActiveCrewNames():
-			var dta:Dictionary = CurrentGame.state.crew[crew]
+			var dta : Dictionary = CurrentGame.state.crew[crew]
 			if dta["occupation"] == "CREW_OCCUPATION_PILOT":
-				var ex:float = dta["experience"]
-				var tal:float = dta["talent"]
+				var ex : float = dta["experience"]
+				var tal : float = dta["talent"]
 				if ex > experience:
 					experience = ex
 				if tal > education:
 					education = tal
-		
 		trajectoryTime = clamp(lerp(vp_min_time,vp_max_time,(vp_max_time - (lerp(education,experience,vp_skill_bias) * vp_max_time))/vp_max_time),vp_min_time,vp_max_time)

@@ -31,51 +31,43 @@
 
 extends "res://enceladus/Simulator/SimulationLayer.gd"
 
-func _enter_tree():
-	var pointersVP:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+
+onready var bg_sprite : Sprite = $MarginContainer/SimulateViewport/Paralax/ParallaxLayer/Sprite500m
+onready var sim_cover_basic : ColorRect = $MarginContainer/SimulateViewport/SimulationLayer/SimulationCoverBasic
+onready var sim_cover_premium : ColorRect = $MarginContainer/SimulateViewport/SimulationLayer/SimulationCoverPremium
+
+onready var basic_shader = sim_cover_basic.material.duplicate(true)
+onready var premium_shader = sim_cover_premium.material.duplicate(true)
+onready var lumaedge_shader = load("res://shader/lumaedge.material")
+
+func _ready() -> void:
+	var pointersVP : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP.__subscribe_to_setting_change("vp_sim_UV",self,"VelocityPlus","VP_ENCELADUS","simulator_shader")
 	vp_sim_UV(pointersVP.__get_value("VelocityPlus","VP_ENCELADUS","simulator_shader",0))
 
-var basic_shader = null
-var premium_shader = null
+var old_shader : int = 0
 
-var old_shader:int = 0
-
-func vp_sim_UV(simulator_shader:int = 0):
+func vp_sim_UV(simulator_shader : int):
 	if old_shader != simulator_shader:
-		var bg_sprite:Sprite = $MarginContainer/SimulateViewport/Paralax/ParallaxLayer/Sprite500m
-		var sim_cover_basic:ColorRect = $MarginContainer/SimulateViewport/SimulationLayer/SimulationCoverBasic
-		var sim_cover_premium:ColorRect = $MarginContainer/SimulateViewport/SimulationLayer/SimulationCoverPremium
-		if basic_shader == null:
-			basic_shader = sim_cover_basic.material.duplicate(true)
-		if premium_shader == null:
-			premium_shader = sim_cover_premium.material.duplicate(true)
-		
 		if simulator_shader == 1:
-			bg_sprite.self_modulate = Color(1,1,1,1)
-			sim_cover_basic.self_modulate = Color(1,1,1,0)
-			sim_cover_premium.self_modulate = Color(1,1,1,0)
-			if old_shader == 3:
-				sim_cover_basic.material = basic_shader.duplicate(true)
-				sim_cover_premium.material = premium_shader.duplicate(true)
+			bg_sprite.self_modulate = Color.white
+			sim_cover_basic.self_modulate = Color.transparent
+			sim_cover_premium.self_modulate = Color.transparent
 		elif simulator_shader == 2:
-			bg_sprite.self_modulate = Color(1,1,1,0)
-			sim_cover_basic.self_modulate = Color(1,1,1,0)
-			sim_cover_premium.self_modulate = Color(1,1,1,0)
-			if old_shader == 3:
-				sim_cover_basic.material = basic_shader.duplicate(true)
-				sim_cover_premium.material = premium_shader.duplicate(true)
+			bg_sprite.self_modulate = Color.transparent
+			sim_cover_basic.self_modulate = Color.transparent
+			sim_cover_premium.self_modulate = Color.transparent
 		elif simulator_shader == 3:
-			bg_sprite.self_modulate = Color(1,1,1,0)
-			sim_cover_basic.self_modulate = Color(1,1,1,1)
-			sim_cover_premium.self_modulate = Color(1,1,1,1)
-			sim_cover_basic.material = load("res://shader/lumaedge.material")
-			sim_cover_premium.material = load("res://shader/lumaedge.material")
+			bg_sprite.self_modulate = Color.transparent
+			sim_cover_basic.self_modulate = Color.white
+			sim_cover_premium.self_modulate = Color.white
+			sim_cover_basic.material = lumaedge_shader
+			sim_cover_premium.material = lumaedge_shader
 		else:
-			bg_sprite.self_modulate = Color(1,1,1,1)
-			sim_cover_basic.self_modulate = Color(1,1,1,1)
-			sim_cover_premium.self_modulate = Color(1,1,1,1)
-			if old_shader == 3:
-				sim_cover_basic.material = basic_shader.duplicate(true)
-				sim_cover_premium.material = premium_shader.duplicate(true)
+			bg_sprite.self_modulate = Color.white
+			sim_cover_basic.self_modulate = Color.white
+			sim_cover_premium.self_modulate = Color.white
+		if old_shader == 3:
+			sim_cover_basic.material = basic_shader.duplicate(true)
+			sim_cover_premium.material = premium_shader.duplicate(true)
 		old_shader = simulator_shader

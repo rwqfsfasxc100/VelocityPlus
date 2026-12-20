@@ -32,15 +32,15 @@
 extends "res://weapons/emp.gd"
 
 func _enter_tree():
-	var pointersVPEMP:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVPEMP : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVPEMP.__subscribe_to_setting_change("vp_microwavemelting_UV",self,"VelocityPlus","VP_SHIPS","microwaves_melt_ore")
 	allowed_to = pointersVPEMP.__get_value("VelocityPlus","VP_SHIPS","microwaves_melt_ore",true)
 
-func vp_microwavemelting_UV(how:bool):
+func vp_microwavemelting_UV(how : bool):
 	allowed_to = how
 
-var visnotifier = VisibilityNotifier2D.new()
-var emitter:Particles2D = load("res://VelocityPlus/MicrowavesMeltOre/drone-dust-persistent.tscn").instance()
+var visnotifier : VisibilityNotifier2D = VisibilityNotifier2D.new()
+var emitter : Particles2D = load("res://VelocityPlus/MicrowavesMeltOre/drone-dust-persistent.tscn").instance()
 var vp_mikesmeltoreprocessor_uinit : bool = false
 func _ready():
 	if vp_mikesmeltoreprocessor_uinit:
@@ -56,44 +56,47 @@ func _ready():
 
 func sc_entered():
 	vis_on_screen = true
+
 func sc_exited():
 	vis_on_screen = false
+
 func pt_entered():
 	particles_on_screen = true
+
 func pt_exited():
 	particles_on_screen = false
 
-var allowed_to:float = true
+var allowed_to : float = true
 
-var mike_burnoff_speed_factor:float = 2000.0
+var mike_burnoff_speed_factor : float = 2000.0
 
-var do_emit_dust:bool = false
-var oreCollider = null
+var do_emit_dust : bool = false
+var oreCollider : CollisionShape2D = null
 
-var vis_on_screen:bool = false
-var particles_on_screen:bool = false
+var vis_on_screen : bool = false
+var particles_on_screen : bool = false
 
-func _physics_process(delta):
+func _physics_process(delta : float):
 	if firepower > 0 and allowed_to:
-		var powd:float = getPowerDraw()
-		var energyRequired:float = delta * firepower * powd * 1000
-		var energy:float = ship.drawEnergy(energyRequired)
+		var powd : float = getPowerDraw()
+		var energyRequired : float = delta * firepower * powd * 1000
+		var energy : float = ship.drawEnergy(energyRequired)
 		if randf() < chokeCache:
 			energy = 0.0
 		if energy >= (energyRequired - margin):
-			var hitpoint = get_world_2d().direct_space_state.intersect_ray(global_position, global_position + Vector2(0, - maxDistance).rotated((randf() - 0.5) * getSpread()).rotated(global_rotation), ship.physicsExclude, 35)
+			var hitpoint : Dictionary = get_world_2d().direct_space_state.intersect_ray(global_position, global_position + Vector2(0, - maxDistance).rotated((randf() - 0.5) * getSpread()).rotated(global_rotation), ship.physicsExclude, 35)
 			
 			if hitpoint and Tool.claim(hitpoint.collider):
-				var p = hitpoint.collider
+				var p : RigidBody2D = hitpoint.collider
 				if "fillerContent" in p and "mineralContent" in p:
 					if p.fillerContent > 0.05 and p.mass > 0.02:
-						var mm:float = p.mass * p.mineralContent
-						var nm:float = max(mm, p.mass - min(p.fillerContent * p.mass, delta * powd / mike_burnoff_speed_factor))
+						var mm : float = p.mass * p.mineralContent
+						var nm : float = max(mm, p.mass - min(p.fillerContent * p.mass, delta * powd / mike_burnoff_speed_factor))
 						if nm > 0:
 							p.mass = nm
 							p.mineralContent = mm / nm
 						p.fillerContent = 1 - p.mineralContent
-						var colliderBox = hitpoint.collider.get_node_or_null("Collision")
+						var colliderBox : CollisionShape2D = hitpoint.collider.get_node_or_null("Collision")
 						if colliderBox:
 							oreCollider = colliderBox
 							do_emit_dust = true
@@ -109,13 +112,11 @@ func _physics_process(delta):
 	else:
 		do_emit_dust = false
 
-func _process(delta):
+func _process(delta : float):
 	if vis_on_screen or particles_on_screen:
 		if Tool.claim(oreCollider):
-			var emissionRadius:float = oreCollider.shape.radius * lerp(oreCollider.scale.x,oreCollider.scale.y,0.5)
+			var emissionRadius : float = oreCollider.shape.radius * lerp(oreCollider.scale.x,oreCollider.scale.y,0.5)
 			emitter.process_material.emission_sphere_radius = emissionRadius
 			emitter.global_position = oreCollider.global_position
 			emitter.emit(do_emit_dust)
 			Tool.release(oreCollider)
-		
-	

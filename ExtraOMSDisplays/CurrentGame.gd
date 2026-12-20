@@ -40,24 +40,24 @@ func _ready():
 	pointersVP_shipped_goods_display.__subscribe_to_setting_change("vp_shippedgoods_UV",self,"VelocityPlus","VP_RING","show_shipped_cargo_value")
 	show_shipped_cargo_value = pointersVP_shipped_goods_display.__get_value("VelocityPlus","VP_RING","show_shipped_cargo_value",true)
 
-func vp_shippedgoods_UV(how:bool):
+func vp_shippedgoods_UV(how : bool):
 	show_shipped_cargo_value = how
 
-var this_dive_transactions_gain:float = 0.0
-var this_dive_transactions_spent:float = 0.0
+var this_dive_transactions_gain : float = 0.0
+var this_dive_transactions_spent : float = 0.0
 
-var vp_this_dive_time_spent_astrogating:float = 0.0
+var vp_this_dive_time_spent_astrogating : float = 0.0
 
-var show_shipped_cargo_value:bool = true
-func logEvent(type: String, details = {}):
-	.logEvent(type,details)
-	if show_shipped_cargo_value:
-		if type == "LOG_EVENT_DIVE":
-			if "LOG_EVENT_DETAILS_TRADE_SELL" in details:
-				this_dive_transactions_gain += abs(details["LOG_EVENT_DETAILS_TRADE_SELL"])
-			if "LOG_EVENT_DETAILS_TRADE_BUY" in details:
-				this_dive_transactions_spent += abs(details["LOG_EVENT_DETAILS_TRADE_BUY"])
-			if "LOG_EVENT_DETAILS_DIALOG_MONEY" in details:
-				this_dive_transactions_gain += abs(details["LOG_EVENT_DETAILS_DIALOG_MONEY"])
-			if "LOG_EVENT_DETAILS_DIALOG_EXPENSES" in details:
-				this_dive_transactions_spent += abs(details["LOG_EVENT_DETAILS_DIALOG_EXPENSES"])
+var show_shipped_cargo_value : bool = true
+func logEvent(type : String, details = Dictionary()):
+	.logEvent(type, details)
+	if show_shipped_cargo_value and type == "LOG_EVENT_DIVE":
+		var dk : Array = details.keys()
+		if "LOG_EVENT_DETAILS_TRADE_SELL" in dk:
+			this_dive_transactions_gain += abs(details["LOG_EVENT_DETAILS_TRADE_SELL"])
+		if "LOG_EVENT_DETAILS_TRADE_BUY" in dk:
+			this_dive_transactions_spent += abs(details["LOG_EVENT_DETAILS_TRADE_BUY"])
+		if "LOG_EVENT_DETAILS_DIALOG_MONEY" in dk:
+			this_dive_transactions_gain += abs(details["LOG_EVENT_DETAILS_DIALOG_MONEY"])
+		if "LOG_EVENT_DETAILS_DIALOG_EXPENSES" in dk:
+			this_dive_transactions_spent += abs(details["LOG_EVENT_DETAILS_DIALOG_EXPENSES"])

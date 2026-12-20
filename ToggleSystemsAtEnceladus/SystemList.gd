@@ -34,20 +34,20 @@ extends "res://hud/SystemList.gd"
 const omsToggleCfg = "omstoggles.%s.%s"
 
 func _enter_tree():
-	var pointersVP:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP.__subscribe_to_setting_change("vp_syslist_UV",self,"VelocityPlus","VP_SHIPS","remember_toggled_systems")
 	pointersVP.__subscribe_to_setting_change("vp_enc_toggle_UV",self,"VelocityPlus","VP_SHIPS","toggle_systems_at_enceladus")
 	remember_toggled_systems = pointersVP.__get_value("VelocityPlus","VP_SHIPS","remember_toggled_systems",false)
 	toggle_systems_at_enceladus = pointersVP.__get_value("VelocityPlus","VP_SHIPS","toggle_systems_at_enceladus",true)
 
-func vp_syslist_UV(how:bool):
+func vp_syslist_UV(how : bool):
 	remember_toggled_systems = how
 
-func vp_enc_toggle_UV(how:bool):
+func vp_enc_toggle_UV(how : bool):
 	toggle_systems_at_enceladus = how
 
-var toggle_systems_at_enceladus:bool = true
-var remember_toggled_systems:bool = false
+var toggle_systems_at_enceladus : bool = true
+var remember_toggled_systems : bool = false
 func toggle(s, b):
 	.toggle(s, b)
 	if toggle_systems_at_enceladus and remember_toggled_systems:

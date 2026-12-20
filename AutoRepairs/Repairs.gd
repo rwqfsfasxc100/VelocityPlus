@@ -39,7 +39,7 @@ enum{
 }
 
 func _enter_tree():
-	var pointersVP:HevLibPointers = ModLoader._savedObjects[0]
+	var pointersVP : HevLibPointers = ModLoader._savedObjects[0]
 	pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_update_do_auto",self,"VelocityPlus","VP_AUTOREPAIRS","automatic_repairs")
 	pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_update_method_priority",self,"VelocityPlus","VP_AUTOREPAIRS","repair_method_priority")
 	pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_update_max_repair",self,"VelocityPlus","VP_AUTOREPAIRS","maximum_repair")
@@ -63,34 +63,34 @@ func _ready():
 	add_child(load("res://VelocityPlus/AutoRepairs/AutoRepairPanel.tscn").instance())
 	set_physics_process(false)
 
-func vp_update_do_auto(how:bool):
+func vp_update_do_auto(how : bool):
 	cfg_do_automatic_repairs = how
 
-func vp_update_method_priority(how:int):
+func vp_update_method_priority(how : int):
 	cfg_method_priority = how
 
-func vp_update_max_repair(how:int):
+func vp_update_max_repair(how : int):
 	cfg_max_repair = how
 
-func vp_update_max_replace(how:int):
+func vp_update_max_replace(how : int):
 	cfg_max_replace = how
 
-func vp_update_min_cash(how:int):
+func vp_update_min_cash(how : int):
 	cfg_min_cash = how
 
-func vp_update_min_insurance(how:int):
+func vp_update_min_insurance(how : int):
 	cfg_min_insurance = how
 
-func vp_update_target(how:int):
+func vp_update_target(how : int):
 	cfg_target = how
 
-var cfg_do_automatic_repairs:bool = false
-var cfg_method_priority:int = VP_AUTOREPAIR_PRIORITY_COSTEFFECTIVE
-var cfg_max_repair:int = 250000
-var cfg_max_replace:int = 2500000
-var cfg_min_cash:int = 100000
-var cfg_min_insurance:int = 0
-var cfg_target:int = 70
+var cfg_do_automatic_repairs : bool = false
+var cfg_method_priority : int = VP_AUTOREPAIR_PRIORITY_COSTEFFECTIVE
+var cfg_max_repair : int = 250000
+var cfg_max_replace : int = 2500000
+var cfg_min_cash : int = 100000
+var cfg_min_insurance : int = 0
+var cfg_target : int = 70
 
 const printable_status = "VelocityPlus AutoRepair Operation status: [system: %s; status: %s; operation: %s]"
 const appraisal_status = "VelocityPlus AutoRepair Appraisal status: [system: %s; mode: %s; operation: %s]"
@@ -98,17 +98,17 @@ const force_appraisal_status = "VelocityPlus AutoRepair Appraisal status: [syste
 const force_appraisal_decision = "VelocityPlus AutoRepair Appraisal status: [system: %s; operation: %s; decision: %s]"
 const multiappraisal_status = "VelocityPlus AutoRepair Appraisal status: [system: %s; repairs: %s; replace: %s; decision: %s]"
 
-var queued_repairs:Array = []
+var queued_repairs : Array = Array()
 
-var yield_frame:bool = true
-func _physics_process(delta:float):
-	if queued_repairs.size() > 0:
+var yield_frame : bool = true
+func _physics_process(delta : float):
+	if queued_repairs:
 		if not visible or $Shower.is_playing():
 			return
 		if yield_frame:
 			yield_frame = false
 		else:
-			var pq:Array = queued_repairs.pop_front()
+			var pq : Array = queued_repairs.pop_front()
 			if Tool.ov(pq[0]):
 				match pq[1]:
 					"fix":
@@ -119,7 +119,7 @@ func _physics_process(delta:float):
 	else:
 		set_physics_process(false)
 
-func match_mode_to_string(item_mode:int):
+func match_mode_to_string(item_mode : int):
 	if item_mode == VP_AUTOREPAIR_PRIORITY_ONLYREPAIR:
 		return "VP_AUTOREPAIR_PRIORITY_ONLYREPAIR"
 	elif item_mode == VP_AUTOREPAIR_PRIORITY_ONLYREPLACE:
@@ -131,16 +131,16 @@ func match_mode_to_string(item_mode:int):
 
 func createRepairMenuFor(ship):
 	.createRepairMenuFor(ship)
-	if cfg_do_automatic_repairs and handleFocuses(ship):
-		var validSystems:Array = []
+	if cfg_do_automatic_repairs and handleFocuses():
+		var validSystems : Array = Array()
 		Debug.l("VelocityPlus AutoRepair: Attempting repairs on ship %s %s [%s], using repair mode [%s]" % [ship.getTransponder(),ship.getShipName(),TranslationServer.translate(ship.shipName),TranslationServer.translate(match_mode_to_string(cfg_method_priority))])
 		for b in systemsBox.get_children():
 			if b.visible and isValidForAuto(b):
 				validSystems.append(b)
 		
 		for b in validSystems:
-			var shouldOnlyMode:int = 0
-			var mustTarget:bool = false
+			var shouldOnlyMode : int = 0
+			var mustTarget : bool = false
 			if cfg_method_priority == VP_AUTOREPAIR_PRIORITY_ONLYREPAIR:
 				mustTarget = true
 				shouldOnlyMode = 1
@@ -151,9 +151,9 @@ func createRepairMenuFor(ship):
 			else:
 				mustTarget = true
 			
-			var currentCash:float = CurrentGame.getMoney()
-			var currentInsurance:float = CurrentGame.getInsurance()
-			var can_afford = true
+			var currentCash : float = CurrentGame.getMoney()
+			var currentInsurance : float = CurrentGame.getInsurance()
+			var can_afford : bool = true
 			if cfg_min_insurance > 0:
 				if currentInsurance < cfg_min_insurance:
 					can_afford = false
@@ -165,27 +165,27 @@ func createRepairMenuFor(ship):
 				handle_operation(b,(currentInsurance - cfg_min_insurance) if cfg_min_insurance > 0 else ((currentCash + currentInsurance) - cfg_min_cash),mustTarget,ship,shouldOnlyMode,cfg_target)
 		if queued_repairs:
 			set_physics_process(true)
-	handleFocuses(ship)
+	handleFocuses()
 
-func replaceIfCan(b,ship,cycle:int = 0):
+func replaceIfCan(b : Node, ship : RigidBody2D, cycle : int = 0):
 	if b.isReplaceable(b.system):
-		var s:Dictionary = simulate_repair(b.system,cycle + 1)
-		var stat:float = b.system.status
-		var status:float = simulate_status(s)
+		var s : Dictionary = simulate_repair(b.system,cycle + 1)
+		var stat : float = b.system.status
+		var status : float = simulate_status(s)
 		if stat < status:
 			stat = status
-		Debug.l(printable_status % [b.system.name,stat,"replace"])
-		queued_repairs.append([b,"replace"])
+		Debug.l(printable_status % [b.system.name, stat, "replace"])
+		queued_repairs.append([b, "replace"])
 	else:
 		Debug.l(printable_status % [b.system.name,b.system.status,"skip (cannot replace)"])
 	return false
 
-func fixIfCan(b,ship,cycle = 0):
+func fixIfCan(b : Node, ship : RigidBody2D, cycle : int = 0):
 	if Tool.ov(b):
 		if b.shouldBeFixed(b.system):
-			var s:Dictionary = simulate_repair(b.system,cycle + 1)
-			var stat:float = b.system.status
-			var status:float = simulate_status(s)
+			var s : Dictionary = simulate_repair(b.system,cycle + 1)
+			var stat : float = b.system.status
+			var status : float = simulate_status(s)
 			if stat < status:
 				stat = status
 			Debug.l(printable_status % [b.system.name,stat,"fix"])
@@ -195,27 +195,24 @@ func fixIfCan(b,ship,cycle = 0):
 			Debug.l(printable_status % [b.system.name,b.system.status,"skip (cannot fix)"])
 			return false
 
-func handleFocuses(ship):
-	var focused:bool = false
+func handleFocuses():
 	for b in systemsBox.get_children():
 		if b.visible:
 			b.fixButton.grab_focus()
-			focused = true
-			break
-	if not focused:
-		get_node("Control/Autorepairs/PanelContainer/Buttons/Autorepairs").grab_focus()
-	return focused
+			return true
+	get_node("Control/Autorepairs/PanelContainer/Buttons/Autorepairs").grab_focus()
+	return false
 
-func handle_operation(b,available_cash,mustTarget,ship,forceMode,targetVal,max_repair = cfg_max_repair,max_replace = cfg_max_replace):
-	var sys:Dictionary = b.system
-	var current:float = getSystemPrice(simulate_repair(sys,0),true)
-	var replace_value:float = float(b.system.ref.repairReplacementPrice)
-	var repairs:int = 0
-	var replace:bool = false
-	var replaceCost:float = (replace_value - current)
+func handle_operation(b, available_cash, mustTarget, ship, forceMode, targetVal, max_repair : int = cfg_max_repair, max_replace : int = cfg_max_replace):
+	var sys : Dictionary = b.system
+	var current : float = getSystemPrice(simulate_repair(sys,0),true)
+	var replace_value : float = float(b.system.ref.repairReplacementPrice)
+	var repairs : int = 0
+	var replace : bool = false
+	var replaceCost : float = (replace_value - current)
 	if b.shouldBeFixed(sys):
 		if forceMode == 0:
-			var action_list:Array = cost_effective_action_list(b,b.appriseRequiredRepairSteps(),targetVal)
+			var action_list : Array = cost_effective_action_list(b,b.appriseRequiredRepairSteps(),targetVal)
 			repairs = action_list[0]
 			replace = action_list[1]
 			replaceCost = action_list[2]
@@ -224,10 +221,10 @@ func handle_operation(b,available_cash,mustTarget,ship,forceMode,targetVal,max_r
 			replace = true
 			replaceCost = replaceCost
 		if mustTarget and not replace:
-			var force_repairs:int = repairs_needed_to_target(b, targetVal)
+			var force_repairs : int = repairs_needed_to_target(b, targetVal)
 			if force_repairs > repairs:
 				Debug.l(force_appraisal_status % [b.system.name,force_repairs,"missing repairs (target of %s not met)" % force_repairs])
-				var action_list:Array = find_most_effective_match(b,[repairs,replace,replaceCost],forceMode,replaceCost,force_repairs)
+				var action_list : Array = find_most_effective_match(b,[repairs,replace,replaceCost],forceMode,replaceCost,force_repairs)
 				repairs = action_list[0]
 				replace = action_list[1]
 				replaceCost = action_list[2]
@@ -239,9 +236,9 @@ func handle_operation(b,available_cash,mustTarget,ship,forceMode,targetVal,max_r
 		if mustTarget and not replace:
 			replace = true
 	
-	var fixPrice:float = b.fixPrice(b.system)
-	var affordable_repairs:int = 0
-	var current_cost:float = 0
+	var fixPrice : float = b.fixPrice(b.system)
+	var affordable_repairs : int = 0
+	var current_cost : float = 0
 	
 	for i in repairs:
 		if available_cash >= fixPrice:
@@ -262,7 +259,7 @@ func handle_operation(b,available_cash,mustTarget,ship,forceMode,targetVal,max_r
 	if replace and replaceCost <= max_replace:
 		replaceIfCan(b,ship,affordable_repairs - 1)
 	
-	handleFocuses(ship)
+	handleFocuses()
 	return false
 
 func isValidForAuto(box) -> bool:
@@ -271,7 +268,7 @@ func isValidForAuto(box) -> bool:
 		return false
 	if not "repairFixPrice" in ref:
 		return false
-	var stat:float = box.system.status
+	var stat : float = box.system.status
 	if stat >= 99.5:
 		return false
 	if (cfg_method_priority == VP_AUTOREPAIR_PRIORITY_COSTEFFECTIVE or cfg_method_priority == VP_AUTOREPAIR_PRIORITY_ONLYREPAIR) and stat >= cfg_target:
@@ -280,24 +277,24 @@ func isValidForAuto(box) -> bool:
 
 
 
-func find_most_effective_match(box,current_actions:Array,force_mode:int,replaceCost,target):
+func find_most_effective_match(box, current_actions : Array, force_mode : int, replaceCost, target):
 	if force_mode == 1:
 		current_actions[0] = target
 		return current_actions
 	if force_mode == 2:
 		return [0,true,replaceCost]
-	var sys:Dictionary = box.system
-	var fix_price:float = float(sys.ref.repairFixPrice)
-	var add_fixes:int = 0
-	var do_replace:bool = false
-	var replace_value:float = float(sys.ref.repairReplacementPrice)
-	var finished:bool = false
-	var operations:int = 0
+	var sys : Dictionary = box.system
+	var fix_price : float = float(sys.ref.repairFixPrice)
+	var add_fixes : int = 0
+	var do_replace : bool = false
+	var replace_value : float = float(sys.ref.repairReplacementPrice)
+	var finished : bool = false
+	var operations : int = 0
 	for f in (target - current_actions[0]):
 		if finished:
 			continue
-		var replace_cost_after_repair:float = replace_value - getSystemPrice(simulate_repair(sys,current_actions[0] + f),true)
-		var cost_of_all_fixes:float = (fix_price * (target - operations))
+		var replace_cost_after_repair : float = replace_value - getSystemPrice(simulate_repair(sys,current_actions[0] + f),true)
+		var cost_of_all_fixes : float = (fix_price * (target - operations))
 		if cost_of_all_fixes < replace_cost_after_repair:
 			add_fixes += 1
 			Debug.l(force_appraisal_decision % [box.system.name,"repair", "fix price of %s [%s x%s] cheaper than replace price of %s" % [cost_of_all_fixes,fix_price,target,replace_cost_after_repair]])
@@ -310,14 +307,14 @@ func find_most_effective_match(box,current_actions:Array,force_mode:int,replaceC
 	current_actions[1] = do_replace
 	return current_actions
 
-func repairs_needed_to_target(box, target_override:int = 0):
-	var repairs:int = 0
+func repairs_needed_to_target(box, target_override : int = 0):
+	var repairs : int = 0
 	
-	var base_system:Dictionary = box.system
-	var status:float = base_system.status
-	var target:int = target_override if target_override else cfg_target
-	var r:int = 1
-	var system:Dictionary = simulate_repair(base_system,r)
+	var base_system : Dictionary = box.system
+	var status : float = base_system.status
+	var target : int = target_override if target_override else cfg_target
+	var r : int = 1
+	var system : Dictionary = simulate_repair(base_system,r)
 	while status < target and status < CurrentGame.getRepairLimit(true) and r < 8:
 		status = simulate_status(system)
 		repairs += 1
@@ -325,47 +322,46 @@ func repairs_needed_to_target(box, target_override:int = 0):
 		system = simulate_repair(base_system,r)
 	return repairs
 
-func cost_effective_action_list(box,cycles:int,targetVal:int):
-	var opts:Dictionary = {}
+func cost_effective_action_list(box, cycles : int, targetVal : int):
+	var opts : Dictionary = Dictionary()
 	
-	var system:Dictionary = box.system
+	var system : Dictionary = box.system
 	var ref = system.ref
-	var fix_price:float = float(ref.repairFixPrice)
-	var rx:Dictionary = simulate_repair(system,0)
-	var init_status:float = simulate_status(rx)
-	var current:float = getSystemPrice(rx,true)
+	var fix_price : float = float(ref.repairFixPrice)
+	var rx : Dictionary = simulate_repair(system,0)
+	var init_status : float = simulate_status(rx)
+	var current : float = getSystemPrice(rx,true)
 	
-	var replace_value:float = float(ref.repairReplacementPrice)
-	var replaceCost:float = (replace_value - current)
+	var replace_value : float = float(ref.repairReplacementPrice)
+	var replaceCost : float = (replace_value - current)
 	opts.merge({0:{"repair":current,"replace":current - replaceCost,"replace_cost":replaceCost,"repair_cost":0,"status":init_status}})
 	for specific_cycle in cycles:
-		var previous_cost:float = (specific_cycle * fix_price) + fix_price
-		var c:int = specific_cycle + 1
+		var previous_cost : float = (specific_cycle * fix_price) + fix_price
+		var c : int = specific_cycle + 1
 		if simulate_repair(system,specific_cycle).status >= targetVal:
 			break
-		var rv:Dictionary = simulate_repair(system,c)
-		var sim_status:float = simulate_status(rv)
-		var repair:float = getSystemPrice(rv,true)
+		var rv : Dictionary = simulate_repair(system,c)
+		var sim_status : float = simulate_status(rv)
+		var repair : float = getSystemPrice(rv,true)
 		
-		var repair_gain:float = repair - previous_cost
+		var repair_gain : float = repair - previous_cost
 		
-		var replace_cost:float = replace_value - repair_gain
-		var replace_gain:float = repair_gain - (replace_cost + previous_cost)
+		var replace_cost : float = replace_value - repair_gain
+		var replace_gain : float = repair_gain - (replace_cost + previous_cost)
 		
 		opts.merge({c:{"repair":repair_gain,"replace":replace_gain,"replace_cost":replace_cost,"repair_cost":previous_cost,"status":sim_status}})
-		
 	
-	var best_value:float = 0
+	var best_value : float = 0
 	
-	var repairs_to_perform:int = 0
-	var do_replace:bool = false
+	var repairs_to_perform : int = 0
+	var do_replace : bool = false
 	
-	var replace_cost:float = 0
+	var replace_cost : float = 0
 	
 	for opt in opts.keys():
-		var d:Dictionary = opts[opt]
-		var rv:float = d["repair"]
-		var rp:float = d["replace"]
+		var d : Dictionary = opts[opt]
+		var rv : float = d["repair"]
+		var rp : float = d["replace"]
 		if rv > best_value:
 			best_value = rv
 			do_replace = false
@@ -380,15 +376,15 @@ func cost_effective_action_list(box,cycles:int,targetVal:int):
 			replace_cost = 0
 	
 	Debug.l(multiappraisal_status % [box.system.name,repairs_to_perform,do_replace,"cost efficiency appraisal decision, weights: \n\n" + JSON.print(opts,"\t") + "\n\n"])
-	return [repairs_to_perform,do_replace,replace_cost]
+	return [repairs_to_perform, do_replace, replace_cost]
 
 
-func simulate_status(system):
-	var damage:Array = system["damage"]
+func simulate_status(system : Dictionary):
+	var damage : Array = system["damage"]
 	return clamp(100 - max(max(damage[0]["current"] / damage[0]["max"], damage[1]["current"] / damage[1]["max"]), damage[2]["current"] / damage[2]["max"]) * 100, 0, 100)
 
-func getSystemPrice(system,adjust = true):
-	var pf:float = pow(system.status / 100, 2)
+func getSystemPrice(system : Dictionary, adjust : bool = true):
+	var pf : float = pow(system.status / 100, 2)
 	var o = system.ref
 	if o != null and "repairReplacementPrice" in o:
 		if adjust and pf < 1:
@@ -396,18 +392,18 @@ func getSystemPrice(system,adjust = true):
 		return o.repairReplacementPrice * pf
 	return 0.0
 
-func simulate_repair(system:Dictionary,specific_cycle:int):
+func simulate_repair(system : Dictionary, specific_cycle : int):
 	if specific_cycle == 0:
 		return system
-	var after_repair:Dictionary = system.duplicate(true)
+	var after_repair : Dictionary = system.duplicate(true)
 	after_repair.damage.clear()
 	for d in system.damage:
-		var newdmg:Dictionary = d.duplicate(true)
+		var newdmg : Dictionary = d.duplicate(true)
 		for i in specific_cycle:
 			newdmg.current *= 0.5
 		after_repair.damage.append(newdmg)
-	var current:int = 0
-	var damage:PoolRealArray = PoolRealArray([0.0,0.0,0.0])
+	var current : int = 0
+	var damage : PoolRealArray = PoolRealArray([0.0,0.0,0.0])
 	for d in after_repair.damage:
 		damage[current] = (d.current / d.max)
 		current += 1
@@ -440,13 +436,13 @@ func manual_r():
 	manual_opt(5)
 
 func manual_opt(how : int):
-	var validSystems:Array = []
-	var max_repair:int = cfg_max_repair
-	var max_replace:int = cfg_max_replace
-	var min_cash:int = cfg_min_cash
-	var min_insurance:int = cfg_min_insurance
-	var mustTarget:bool = true
-	var target:int = 100
+	var validSystems : Array = Array()
+	var max_repair : int = cfg_max_repair
+	var max_replace : int = cfg_max_replace
+	var min_cash : int = cfg_min_cash
+	var min_insurance : int = cfg_min_insurance
+	var mustTarget : bool = true
+	var target : int = 100
 	match how:
 		-1:
 			if cfg_method_priority == VP_AUTOREPAIR_PRIORITY_ONLYREPAIR:
@@ -492,10 +488,10 @@ func manual_opt(how : int):
 	
 	
 	for b in validSystems:
-		var currentCash:float = CurrentGame.getMoney()
-		var currentInsurance:float = CurrentGame.getInsurance()
+		var currentCash : float = CurrentGame.getMoney()
+		var currentInsurance : float = CurrentGame.getInsurance()
 		
-		var can_afford:bool = true
+		var can_afford : bool = true
 		
 		if min_insurance > 0:
 			if currentInsurance < min_insurance:

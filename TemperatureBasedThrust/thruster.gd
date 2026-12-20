@@ -31,17 +31,17 @@
 
 extends "res://sfx/thruster.gd"
 
-var adjust_thrust_to_temperature:bool = false
-var adjust_thrust_multi:float = 1.0
+var adjust_thrust_to_temperature : bool = false
+var adjust_thrust_multi : float = 1.0
 
-var temp:float = 0
-var avgTarget:float = 0
-var count:float = 0
+var temp : float = 0
+var avgTarget : float = 0
+var count : float = 0
 
 var interruptObject
-func a1(how):
+func a1(how : bool):
 	adjust_thrust_to_temperature = how
-func a3(how):
+func a3(how : float):
 	adjust_thrust_multi = how
 var vp_tempbasedthrusthandler_uinit : bool = false
 func _ready():
@@ -49,7 +49,7 @@ func _ready():
 		ModLoader._savedObjects[0].log_double_load_error(get_script().resource_path)
 	vp_tempbasedthrusthandler_uinit = true
 	if ship.isPlayerControlled() and ship.isRealShip():
-		var VP_pointers:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+		var VP_pointers : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 		VP_pointers.__subscribe_to_setting_change("a1",self,"VelocityPlus","VP_SHIPS","adjust_thrust_to_temperature")
 		VP_pointers.__subscribe_to_setting_change("a3",self,"VelocityPlus","VP_SHIPS","adjust_thrust_multi")
 		a1(VP_pointers.__get_value("VelocityPlus","VP_SHIPS","adjust_thrust_to_temperature",false))
@@ -58,14 +58,14 @@ func _ready():
 		interruptObject = load("res://VelocityPlus/TemperatureBasedThrust/ThrusterShipInterrupt.gd").new(VP_pointers,ship,self)
 		ship = interruptObject
 
-func _physics_process(delta):
+func _physics_process(delta : float):
 	if adjust_thrust_to_temperature:
 		count += 1
 		if count > 5:
 			count = 0
-			var reactors:Array = ship.reactors
-			var rt:float = 0
-			var rc:int = reactors.size()
+			var reactors : Array = ship.reactors
+			var rt : float = 0
+			var rc : int = reactors.size()
 			if rc:
 				temp = ship.sensorGet("reactor_temperature")
 				for i in reactors:
@@ -76,10 +76,10 @@ func _physics_process(delta):
 				avgTarget = 1
 
 func getThrust(force = false):
-	var outThrust = .getThrust(force)
+	var outThrust : float = .getThrust(force)
 	if adjust_thrust_to_temperature and not externalPower:
 		if temp > 1000:
-			var multi:float = (temp/float(avgTarget))
+			var multi : float = (temp/float(avgTarget))
 			if multi != 1:
 				return max(outThrust * (((multi - 1.0) * adjust_thrust_multi) + 1.0),outThrust * 0.1)
 	return outThrust

@@ -11,7 +11,7 @@ credits=PoolStringArray( "VP_CREDITS_CONTRIBUTORS_HEADER", "VP_CREDITS_CONTRIBUT
 
 version_major=1
 version_minor=8
-version_bugfix=5
+version_bugfix=6
 
 [tags]
 
@@ -255,6 +255,13 @@ VP_CREW={
 "description": "VP_PILOTS_REDUCE_ASTRO_CALC_DESC",
 "display_order_position": 6,
 "name": "VP_PILOTS_REDUCE_ASTRO_CALC",
+"type": "bool"
+},
+"salary_alert": {
+"default": true,
+"description": "VP_CREW_SALARY_ALERT_DESC",
+"display_order_position": 17,
+"name": "VP_CREW_SALARY_ALERT",
 "type": "bool"
 },
 "show_crew_agenda_at_enceladus": {
@@ -587,7 +594,7 @@ VP_AUTOREPAIRS={
 
 [manifest_definitions]
 
-manifest_version=2.2
+manifest_version=2.3
 dependancy_mod_ids=[ {
 "blocking": true,
 "minimum_version": [ 1, 17, 8 ],

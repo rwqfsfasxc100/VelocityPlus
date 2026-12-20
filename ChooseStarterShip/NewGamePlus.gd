@@ -1,3 +1,34 @@
+# [license]
+# SPDX-License-Identifier: LicenseRef-Proprietary
+# Copyright © 2026 __hev (Benjamin Buckhurst). All Rights Reserved.
+# 
+# Redistribution and use in source and binary forms, with or without modification,
+# are permitted provided that all following conditions are met:
+# 
+# 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+# 
+# 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer
+# in the documentation and/or other materials provided with the distribution.
+# 
+# 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products
+# derived from this software without specific prior written permission.
+# 
+# 4. The source code and the binary form, and any modifications made to them may not be used for the purpose of input data, reference code snippets and/or files, OR used in the training of, or improvement of machine learning algorithms,
+# including but not limited to artificial intelligence, natural language processing, or data mining. This condition applies to any derivatives,
+# modifications, or updates based on the Software code. Any usage of the source code or the binary form may not be present in any form as data fed, inputted, or provided to an AI, or present in any AI-training dataset is considered a breach of this License.
+# 
+# 5. Any projects deriving work from this project MUST include a copy of this license and all other license and/or copyright agreements posed within other source material,
+# all of which must be followed to its entirety. Failure to follow these licenses prohibit all modification and redistribution of the material until all licensing has been reinstated.
+# 
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND ANY EXPRESS OR IMPLIED WARRANTIES,
+# INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+# IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
+# OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+# OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+# EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+# [/license]
+
 extends "res://menu/NewGamePlus.gd"
 
 const unusable_ships = [
@@ -9,9 +40,9 @@ const unusable_ships = [
 	["Tsukuyomi-Class Frigate","TSUKUYOMI"],
 ]
 
-onready var opt_lists = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer
+onready var opt_lists : VBoxContainer = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer
 
-var available_ships:Array = [
+var available_ships : Array = [
 	["SHIP_TRTL","TRTL"],
 	["SHIP_TRTL_LCB","TRTL-LCB"],
 	["SHIP_TRTL_R","TRTL-R"],
@@ -34,11 +65,11 @@ var available_ships:Array = [
 	["SHIP_KITSUNE","KITSUNE"]
 ]
 
-onready var starter_selector:VBoxContainer = ResourceLoader.load("res://VelocityPlus/ChooseStarterShip/SelectShip.tscn","PackedScene").instance()
-onready var starter_selector_opts:OptionButton = starter_selector.get_node("OptionButton")
+onready var starter_selector : VBoxContainer = ResourceLoader.load("res://VelocityPlus/ChooseStarterShip/SelectShip.tscn","PackedScene").instance()
+onready var starter_selector_opts : OptionButton = starter_selector.get_node("OptionButton")
 
 func _ready() -> void:
-	var pointers:HevLibPointers = ModLoader._savedObjects[0]
+	var pointers : HevLibPointers = ModLoader._savedObjects[0]
 	
 	opt_lists.add_child(starter_selector)
 	opt_lists.move_child(starter_selector,opt_lists.get_child_count() - 4)
@@ -51,8 +82,8 @@ func _ready() -> void:
 		starter_selector_opts.add_item(i[0])
 	for ship_entry in pointers.Equipment.add_ships_store:
 		if "path" in ship_entry.keys():
-			var ship = load(ship_entry.path).instance()
-			var display_name:String = ship.shipName
+			var ship : RigidBody2D = load(ship_entry.path).instance()
+			var display_name : String = ship.shipName
 			available_ships.append([display_name,ship_entry.name])
 			starter_selector_opts.add_item(display_name)
 			Tool.remove(ship)
@@ -60,17 +91,17 @@ func _ready() -> void:
 			yield(self,"tick")
 	vp_allowunob_UV(pointers.ConfigDriver.__get_value("VelocityPlus","VP_SHIPS","allow_start_with_inaccessible"))
 
-func vp_choosestarter_UV(how:bool):
+func vp_choosestarter_UV(how : bool):
 	starter_selector.visible = how
 
-var added_unob:bool = false
-func vp_allowunob_UV(how:bool):
-	var ass:int = available_ships.size()
-	var uss:int = unusable_ships.size()
+var added_unob : bool = false
+func vp_allowunob_UV(how : bool):
+	var ass : int = available_ships.size()
+	var uss : int = unusable_ships.size()
 	if how and not added_unob:
 		available_ships.resize(ass + uss)
 		for i in uss:
-			var ur:Array = unusable_ships[i]
+			var ur : Array = unusable_ships[i]
 			available_ships[ass + i] = ur
 			starter_selector_opts.add_item(ur[0])
 		added_unob = true
@@ -89,5 +120,5 @@ func _on_Ok_pressed():
 	._on_Ok_pressed()
 
 signal tick
-func _physics_process(delta: float) -> void:
+func _physics_process(delta : float) -> void:
 	emit_signal("tick")

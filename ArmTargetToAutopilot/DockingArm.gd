@@ -32,17 +32,17 @@
 extends "res://ships/modules/DockingArm.gd"
 
 func _enter_tree():
-	var pointersVP:HevLibPointers = ModLoader._savedObjects[0]
+	var pointersVP : HevLibPointers = ModLoader._savedObjects[0]
 	pointersVP.ConfigDriver.__subscribe_to_setting_change("vp_armfocus_UV",self,"VelocityPlus","VP_SHIPS","arm_focuses_to_targeted_object")
 	armFocuses = pointersVP.ConfigDriver.__get_value("VelocityPlus","VP_SHIPS","arm_focuses_to_targeted_object",true)
 
-func vp_armfocus_UV(how:bool):
+func vp_armfocus_UV(how : bool):
 	armFocuses = how
 
-var armFocuses:bool = true
-func isValidTarget(body: RigidBody2D) -> bool:
-	var result:bool = .isValidTarget(body)
-	if not hardLock and result and armFocuses and Tool.claim(ship):
+var armFocuses : bool = true
+func isValidTarget(body : RigidBody2D) -> bool:
+	var result : bool = .isValidTarget(body)
+	if result and not hardLock and armFocuses and Tool.claim(ship):
 		if ship.autopilotVelocityOffsetTarget and body != ship.autopilotVelocityOffsetTarget:
 			result = false
 		Tool.release(ship)

@@ -31,14 +31,14 @@
 
 extends "res://ships/ship-ctrl.gd"
 
-var scoop_autoreturn_protocol_config:String = "VP_RETURN_TO_ENCELADUS"
+var scoop_autoreturn_protocol_config : String = "VP_RETURN_TO_ENCELADUS"
 
 func _enter_tree():
-	var pointersVP_scoop_autoreturn_protocol:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP_scoop_autoreturn_protocol : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP_scoop_autoreturn_protocol.__subscribe_to_setting_change("vp_scoop_autoreturn_config_VP",self,"VelocityPlus","VP_SHIPS","scoop_automatic_return_protocol_override")
 	scoop_autoreturn_protocol_config = pointersVP_scoop_autoreturn_protocol.__get_value("VelocityPlus","VP_SHIPS","scoop_automatic_return_protocol_override","VP_RETURN_TO_ENCELADUS")
 
-func vp_scoop_autoreturn_config_VP(how:String):
+func vp_scoop_autoreturn_config_VP(how : String):
 	scoop_autoreturn_protocol_config = how
 
 func aiControl(delta):
@@ -47,7 +47,7 @@ func aiControl(delta):
 	else:
 		.aiControl(delta)
 
-var companion_finish:bool = false
+var companion_finish : bool = false
 func aiControlCompanion(delta):
 	if talkStandDown > 0:
 		talkStandDown -= delta

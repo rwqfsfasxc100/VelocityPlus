@@ -4,7 +4,7 @@
 [ext_resource path="res://HevLib/ui/mod_menu/PlaySoundsOnTheseButtons.tscn" type="PackedScene" id=2]
 [ext_resource path="res://menu/MenuTheme.tres" type="Theme" id=3]
 [ext_resource path="res://HevLib/ui/themes/hev_theme.tres" type="Theme" id=4]
-[ext_resource path="res://HevLib/development_tools/control_and_ui/scrollbox_helpers/ScrollWithKB.gd" type="Script" id=6]
+[ext_resource path="res://HevLib/development_tools/control_and_ui/scrollbox_helpers/OmniScroll.gd" type="Script" id=5]
 [ext_resource path="res://VelocityPlus/AutoRepairs/Autorepairs.gd" type="Script" id=7]
 [ext_resource path="res://VelocityPlus/AutoRepairs/AutorepairsMenu.gd" type="Script" id=8]
 
@@ -45,7 +45,6 @@ text = "VP_AUTOREPAIRS_MENU_BUTTON"
 align = 2
 
 [node name="Popup" type="Popup" parent="Autorepairs"]
-visible = true
 margin_right = 1280.0
 margin_bottom = 650.0
 popup_exclusive = true
@@ -76,12 +75,12 @@ margin_top = 43.0
 margin_right = 1248.0
 margin_bottom = 601.0
 size_flags_vertical = 3
-script = ExtResource( 6 )
-scrollSpeed = 200.0
+script = ExtResource( 5 )
+use_horizontal = false
 scrollWithKeyboard = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Autorepairs/Popup/PanelContainer/VBoxContainer/ScrollContainer"]
-margin_right = 1228.0
+margin_right = 1248.0
 margin_bottom = 744.0
 size_flags_horizontal = 3
 size_flags_vertical = 3

@@ -31,28 +31,28 @@
 
 extends "res://CurrentGame.gd"
 
-var file:File = File.new()
+var file : File = File.new()
 var vp_naturaltimeskiphandler_uinit : bool = false
 func _ready():
 	if vp_naturaltimeskiphandler_uinit:
 		ModLoader._savedObjects[0].log_double_load_error(get_script().resource_path)
 	vp_naturaltimeskiphandler_uinit = true
-	var pointersVP_natural_time_skip:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointersVP_natural_time_skip : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointersVP_natural_time_skip.__subscribe_to_setting_change("vp_natural_time_skip_UV",self,"VelocityPlus","VP_ENCELADUS","natural_time_skip")
 	natural_time_skip = pointersVP_natural_time_skip.__get_value("VelocityPlus","VP_ENCELADUS","natural_time_skip",true)
 
-func vp_natural_time_skip_UV(how:bool):
+func vp_natural_time_skip_UV(how : bool):
 	natural_time_skip = how
 
-var natural_time_skip:bool = true
+var natural_time_skip : bool = true
 
 func loadFromFile():
-	var age:int = OS.get_unix_time() - file.get_modified_time(saveFile)
+	var age : int = OS.get_unix_time() - file.get_modified_time(saveFile)
 	.loadFromFile()
 	if natural_time_skip:
 		yieldTimeSkip(age)
 	
-func yieldTimeSkip(age):
+func yieldTimeSkip(age : int):
 	yield(Tool.makeTimer(3, self), "timeout")
 	Debug.l("Natural Time Skip: save is %s old, advancing by %s seconds" % [timeToString(age),age])
 	advanceTimeBySeconds(age)

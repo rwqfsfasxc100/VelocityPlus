@@ -31,74 +31,74 @@
 
 extends "res://hud/OMS.gd"
 
-var dive_clock:Label = Label.new()
-onready var dive_clock_game_node = get_tree().root.get_node_or_null("Game")
+var dive_clock : Label = Label.new()
+onready var dive_clock_game_node : Node = get_tree().root.get_node_or_null("Game")
 
-var money_waiting_label:Label = Label.new()
-var money_waiting_label_1:Label = Label.new()
+var money_waiting_label : Label = Label.new()
+var money_waiting_label_1 : Label = Label.new()
 
-var soldGoods:Label = Label.new()
-var soldGoods_1:Label = Label.new()
-var soldGoods_2:Label = Label.new()
-var soldGoods_3:Label = Label.new()
-var soldGoods_4:Label = Label.new()
-var soldGoods_5:Label = Label.new()
+var soldGoods : Label = Label.new()
+var soldGoods_1 : Label = Label.new()
+var soldGoods_2 : Label = Label.new()
+var soldGoods_3 : Label = Label.new()
+var soldGoods_4 : Label = Label.new()
+var soldGoods_5 : Label = Label.new()
 
-var astro_vpbox:HBoxContainer = HBoxContainer.new()
-var astro_vb_1:VBoxContainer = VBoxContainer.new()
-var astro_hb_2:HBoxContainer = HBoxContainer.new()
+var astro_vpbox : HBoxContainer = HBoxContainer.new()
+var astro_vb_1 : VBoxContainer = VBoxContainer.new()
+var astro_hb_2 : HBoxContainer = HBoxContainer.new()
 var astro_vb_spacer:VBoxContainer = VBoxContainer.new()
-var astroTimeLabel:Label = Label.new()
-var astroTimeDescLabel:Label = Label.new()
+var astroTimeLabel : Label = Label.new()
+var astroTimeDescLabel : Label = Label.new()
 
-var vpShip
+onready var parent : Node2D = get_parent()
+onready var vpShip : RigidBody2D = parent.get_parent()
 
-func vp_update_show_dive_time(how:bool):
+func vp_update_show_dive_time(how : bool):
 	vp_show_dive_clock = how
 	handle_visibility()
 
-func vp_update_show_shipped_value(how:bool):
+func vp_update_show_shipped_value(how : bool):
 	vp_show_shipped_value = how
 	handle_visibility()
 
-func vp_update_show_transactions(how:bool):
+func vp_update_show_transactions(how : bool):
 	vp_show_transactions = how
 	handle_visibility()
 
-func vp_update_show_sold_goods(how:bool):
+func vp_update_show_sold_goods(how : bool):
 	vp_show_transactions_sold_goods = how
 	handle_visibility()
 
-func vp_update_show_bought_goods(how:bool):
+func vp_update_show_bought_goods(how : bool):
 	vp_show_transactions_bought_goods = how
 	handle_visibility()
 
-func vp_update_show_astrogation_time(how:bool):
+func vp_update_show_astrogation_time(how : bool):
 	vp_show_time_spent_astrogating = how
 	handle_visibility()
 
-var vp_currently_installed_mpu:String = ""
-var vp_has_mpu:bool = false
+var vp_currently_installed_mpu : String = ""
+var vp_has_mpu : bool = false
 var vp_omsextendeddisplayhandler_uinit : bool = false
 func _ready():
 	if vp_omsextendeddisplayhandler_uinit:
 		ModLoader._savedObjects[0].log_double_load_error(get_script().resource_path)
 	vp_omsextendeddisplayhandler_uinit = true
-	vpShip = get_parent().get_parent()
 	if vpShip != CurrentGame.getPlayerShip():
 		return
-	vp_currently_installed_mpu = vpShip.getConfig("cargo.equipment","")
+	vp_currently_installed_mpu = vpShip.getConfig("cargo.equipment", "")
 	if vp_currently_installed_mpu:
 		vp_has_mpu = true
 	CurrentGame.vp_this_dive_time_spent_astrogating = 0
-	var headBox:VBoxContainer = $MarginContainer/VBoxContainer/Comms/VBoxContainer
-	var box2:HBoxContainer = headBox.get_node("HBoxContainer2")
-	var box1:HBoxContainer = headBox.get_node("HBoxContainer")
-	var w2Label:Label = Label.new()
+	var headBox : VBoxContainer = $MarginContainer/VBoxContainer/Comms/VBoxContainer
+	var box2 : HBoxContainer = headBox.get_node("HBoxContainer2")
+	var box1 : HBoxContainer = headBox.get_node("HBoxContainer")
+	var w2Label : Label = Label.new()
 	w2Label.name = "Waiting_2"
 	w2Label.text = "VP_CURRENT_CASH"
 	box2.get_node("Money").size_flags_horizontal = 1
-	var vp_box:HBoxContainer = HBoxContainer.new()
+	var vp_box : HBoxContainer = HBoxContainer.new()
 	vp_box.name = "VP_BOX"
 	vp_box.modulate = Color( 0.5, 4, 0.5, 1 )
 	vp_box.size_flags_vertical = 0
@@ -124,7 +124,7 @@ func _ready():
 	money_waiting_label_1.align = 2
 	money_waiting_label.name = "MoneyWaiting"
 	money_waiting_label.text = "0 E$"
-	var label2:Label = Label.new()
+	var label2 : Label = Label.new()
 	label2.name = "Label2"
 	label2.size_flags_horizontal = 3
 	dive_clock.name = "DiveClock"
@@ -177,7 +177,7 @@ func _ready():
 	astro_hb_2.add_child(astroTimeLabel)
 	
 	# Must be handled last to ensure all labels are loaded
-	var pointers:HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
+	var pointers : HevLibPointers._ConfigDriver = ModLoader._savedObjects[0].ConfigDriver
 	pointers.__subscribe_to_setting_change("vp_update_show_dive_time",self,"VelocityPlus","VP_RING","show_dive_time_in_OMS")
 	pointers.__subscribe_to_setting_change("vp_update_show_shipped_value",self,"VelocityPlus","VP_RING","show_shipped_cargo_value")
 	pointers.__subscribe_to_setting_change("vp_update_show_transactions",self,"VelocityPlus","VP_RING","show_transactions")
@@ -194,45 +194,44 @@ func _ready():
 	CurrentGame.this_dive_transactions_gain = 0
 	CurrentGame.this_dive_transactions_spent = 0
 
-var money_format:String = "%s E$"
-var shipped_cargo_amt:float = 0.0
+var money_format : String = "%s E$"
+var shipped_cargo_amt : float = 0.0
 
-func _input(event:InputEvent):
+
+func _input(event : InputEvent):
 	if event.is_action_pressed("velocityplus_toggle_hud"):
 		if Tool.claim(vpShip):
-			if !vpShip.cutscene and vpShip.isPlayerControlled():
-				get_parent().visible = !get_parent().visible
+			if not vpShip.cutscene and vpShip.isPlayerControlled():
+				parent.visible = not parent.visible
 			Tool.release(vpShip)
 	if vp_has_mpu and event.is_action_pressed("velocityplus_toggle_mpu"):
 		if Tool.claim(vpShip):
-			if !vpShip.cutscene and vpShip.isPlayerControlled():
-				var shipSystems:Dictionary = vpShip.getSystems()
-				for node in shipSystems.keys():
-					var sys:Dictionary = shipSystems[node]
+			if not vpShip.cutscene and vpShip.isPlayerControlled():
+				var shipSystems : Dictionary = vpShip.getSystems()
+				for sys in shipSystems.values():
 					if sys.name == vp_currently_installed_mpu:
-						sys.enabled = !sys.enabled
-						sys.ref.enabled = !sys.ref.enabled
+						sys.enabled = not sys.enabled
+						sys.ref.enabled = not sys.ref.enabled
 			Tool.release(vpShip)
 
-var vp_show_dive_clock:bool = true
-var vp_show_shipped_value:bool = true
-var vp_show_transactions:bool = true
-var vp_show_transactions_sold_goods:bool = true
-var vp_show_transactions_bought_goods:bool = true
-var vp_show_time_spent_astrogating:bool = true
-var vpFrameUpdateTimer:int = 0
-func _physics_process(delta:float):
+var vp_show_dive_clock : bool = true
+var vp_show_shipped_value : bool = true
+var vp_show_transactions : bool = true
+var vp_show_transactions_sold_goods : bool = true
+var vp_show_transactions_bought_goods : bool = true
+var vp_show_time_spent_astrogating : bool = true
+var vpFrameUpdateTimer : int = 0
+func _physics_process(delta : float):
 	vpFrameUpdateTimer += 1
 	if vpFrameUpdateTimer % 5 == 0:
 		if dive_clock != null:
 			if vp_show_dive_clock and dive_clock_game_node != null:
-					var timeInDive:int = int(ceil(dive_clock_game_node.realtimePlayed))
+					var timeInDive : int = int(ceil(dive_clock_game_node.realtimePlayed))
 					dive_clock.text = TranslationServer.translate("VP_DIVE_CLOCK_DISPLAY") % [
 						int(timeInDive / 3600.0),
 						int(timeInDive / 60.0) % 60,
 						timeInDive % 60,
 					] + " | "
-					
 			else:
 				dive_clock.visible = false
 	if vpFrameUpdateTimer % 10 == 0:
@@ -245,8 +244,8 @@ func _physics_process(delta:float):
 			vpShip.configMutex.unlock()
 			money_waiting_label.text = money_format % CurrentGame.formatThousands(shipped_cargo_amt)
 		if vp_show_transactions:
-			var mGain:float = CurrentGame.this_dive_transactions_gain
-			var mSpent:float = -CurrentGame.this_dive_transactions_spent
+			var mGain : float = CurrentGame.this_dive_transactions_gain
+			var mSpent : float = -CurrentGame.this_dive_transactions_spent
 			soldGoods_1.text = money_format % CurrentGame.formatThousands(mGain + mSpent)
 			if vp_show_transactions_sold_goods:
 				soldGoods_3.text = money_format % CurrentGame.formatThousands(mGain)
