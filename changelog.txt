@@ -1,3 +1,7 @@
+[1.8.7]
+
+1=* Fixed typing issue that broke OMS displays.
+
 [1.8.6]
 
 1=* Added an implementation of the legacy SalaryAlert mod, with some heavy performance improvements and a visual upgrade with an animation on the button.

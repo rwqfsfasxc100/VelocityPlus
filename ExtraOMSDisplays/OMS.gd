@@ -51,7 +51,7 @@ var astro_vb_spacer:VBoxContainer = VBoxContainer.new()
 var astroTimeLabel : Label = Label.new()
 var astroTimeDescLabel : Label = Label.new()
 
-onready var parent : Node2D = get_parent()
+onready var parent : CanvasLayer = get_parent()
 onready var vpShip : RigidBody2D = parent.get_parent()
 
 func vp_update_show_dive_time(how : bool):
