@@ -1,3 +1,7 @@
+[1.8.8]
+
+1=* Achievement modifications now no longer perform a complete override and permit Vanilla code to be run.
+
 [1.8.7]
 
 1=* Fixed typing issue that broke OMS displays.

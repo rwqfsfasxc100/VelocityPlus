@@ -58,7 +58,7 @@ func vp_cheetah_UV(how : bool):
 	cheetah = false if how else CurrentGame.cheetah
 
 func validateStatAchievements():
-	CurrentGame.checkGameState()
+	.validateStatAchievements()
 	if enable_achievements and not cheetah:
 		for k in achivements:
 			if k.begins_with("stat:"):
@@ -71,7 +71,7 @@ func validateStatAchievements():
 				checkStatAchievementUnlock(stat, v)
 
 func setStat(stat : String, to) -> void:
-	CurrentGame.checkGameState()
+	.setStat(stat, to)
 	if enable_achievements and not cheetah:
 		var skey : String = "stat:%s" % stat
 		var pv = achivements.get(skey, 0)
@@ -82,11 +82,10 @@ func setStat(stat : String, to) -> void:
 			saveToFile()
 		
 
-func achive(what) -> void :
-	if not (what in achievementRarity):
-		Debug.l("Illegal achivement %s" % what)
+func achive(what) -> void:
+	.achive(what)
+	if not (what in achievementRarity.keys()):
 		return 
-	CurrentGame.checkGameState()
 	if enable_achievements and not cheetah:
 		if not what in achivements:
 			Debug.l("New abstract achivement %s" % what)
@@ -97,7 +96,7 @@ func achive(what) -> void :
 				emit_signal("achived", what)
 
 func updateLeaderboard(board : String, value : int):
-	CurrentGame.checkGameState()
+	.updateLeaderboard(board, value)
 	if enable_leaderboards and not CurrentGame.cheetah:
 		if not callIfCan("updateLeaderboard", [board, value]):
 			Debug.l("No leadarboards for %s: %f" % [board, value])
