@@ -1,3 +1,7 @@
+[1.8.9]
+
+1=* Fixed Save Stats menu
+
 [1.8.8]
 
 1=* Achievement modifications now no longer perform a complete override and permit Vanilla code to be run.

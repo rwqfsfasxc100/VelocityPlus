@@ -88,13 +88,13 @@ func get_data():
 		Tool.remove(s)
 
 func handle_save():
-	var data:Dictionary = getSave(current_save_slot)
-	var datetime:int = data.get("time",0)
-	var diff:int = datetime - CurrentGame.getGameStartTime() + Time.get_unix_time_from_datetime_dict({"year":0})
-	var time:String = Time.get_datetime_string_from_unix_time(diff,true).lstrip(str(0))
-	var elapsed_split:PoolStringArray = time.split(" ")
-	var elapsed_date_split:PoolStringArray = elapsed_split[0].split("-")
-	var elapsed_time_split:PoolStringArray = elapsed_split[1].split(":")
+	var data : Dictionary = getSave(current_save_slot)
+	var datetime : int = data.get("time", 0)
+	var diff : int = datetime - CurrentGame.getGameStartTime() + Time.get_unix_time_from_datetime_dict({"year":0})
+	var time : String = Time.get_datetime_string_from_unix_time(diff,true).lstrip(str(0))
+	var elapsed_split : PoolStringArray = time.split(" ")
+	var elapsed_date_split : PoolStringArray = elapsed_split[0].split("-")
+	var elapsed_time_split : PoolStringArray = elapsed_split[1].split(":")
 	for f in elapsed_date_split.size():
 		if not int(elapsed_date_split[f]) > 0:
 			elapsed_date_split[f] = "0"
@@ -103,8 +103,8 @@ func handle_save():
 			elapsed_time_split[f] = "0"
 	var playtime:Dictionary = data.get("playtime",{})
 	var playtime_display:String = ""
-	var playtime_dict:Dictionary = {}
-	var playtime_array:PoolStringArray = PoolStringArray()
+	var playtime_dict : Dictionary = Dictionary()
+	var playtime_array : PoolStringArray = PoolStringArray()
 	for item in playtime:
 		playtime_dict[item] = get_minutes(playtime[item])
 		playtime_array.append(item)
@@ -113,19 +113,19 @@ func handle_save():
 	var equipment_display:String = ""
 	var misc_display:String = ""
 	for p in playtime_array:
-		var d:String = playtime_dict[p]
+		var d : String = playtime_dict[p]
 		if p in equipment_names:
-			equipment_display += ("    " + TranslationServer.translate(p) + ": " + d)
+			equipment_display += ("    " + TranslationServer.translate(p) + ": " + d + "\n")
 		elif p in ship_names:
-			ships_display += ("    " + TranslationServer.translate(p) + ": " + d)
+			ships_display += ("    " + TranslationServer.translate(p) + ": " + d + "\n")
 		else:
-			misc_display += ("    " + TranslationServer.translate(p) + ": " + d)
+			misc_display += ("    " + TranslationServer.translate(p) + ": " + d + "\n")
 	$PanelContainer/VBoxContainer/ScrollContainer/Label.text = text_template % [Time.get_datetime_string_from_unix_time(datetime,true),"%s years %s months %s days %s hours %s minutes %s seconds" % [elapsed_date_split[0],elapsed_date_split[1],elapsed_date_split[2],elapsed_time_split[0],elapsed_time_split[1],elapsed_time_split[2]],CurrentGame.formatThousands(int(data.get("money",0.0))),CurrentGame.formatThousands(int(data.get("insurance",0.0))),data.get("crew",{}).size(),data.get("garage",{}).size() + 1,data.get("seed",0),ships_display,equipment_display,misc_display]
 
-func get_minutes(time):
-	var timeconcat:float = round(time/60.0)
-	var minute_indicator:String = TranslationServer.translate("VP_MINUTES_INDICATOR") % int(timeconcat) % 60
-	var hour_indicator:String = TranslationServer.translate("VP_HOURS_INDICATOR") % int(floor(timeconcat / 60))
+func get_minutes(time : float):
+	var timeconcat : float = round(time/60.0)
+	var minute_indicator : String = TranslationServer.translate("VP_MINUTES_INDICATOR") % (int(timeconcat) % 60)
+	var hour_indicator : String = TranslationServer.translate("VP_HOURS_INDICATOR") % int(floor(timeconcat / 60))
 	
 	return hour_indicator + " " + minute_indicator
 func getSave(file) -> Dictionary:
