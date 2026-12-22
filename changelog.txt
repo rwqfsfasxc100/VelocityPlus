@@ -1,10 +1,10 @@
 [1.8.10]
 
 1=* Added `Override MPU Behaviour`
-2=* This is a port of the legacy BetterRefining to let it be run in conjunction with modern mods.
+2=* This is a port of the legacy BetterRefining mod to let it be run in conjunction with modern mods.
 3=* Features / changes:
 3.1=* Config integrations: values now no longer require the mod to be rebuilt every time a value was changed.
-3.2=* On-the-fly modifications: changes will work ad-hoc and without resstarting the game if ModMenu2 is installed.
+3.2=* On-the-fly modifications: changes will work ad-hoc and without restarting the game if ModMenu2 is installed.
 3.3=* More intuitive power draw behaviour: mineral power draw is now intuitively handled and the value set will be the actual default power draw.
 3.4=* Performance optimizations: the MPU's values are now no longer set every frame, and only when the configs are changed.
 3.5=* Added ability to modify the print power draw.
