@@ -1884,6 +1884,78 @@ const TRANSLATIONS = {
 		"VP_CREW_SALARY_ALERT_DESC": {
 			"string": "Causes the crew button to flash red if any crew are yet to be paid.",
 			"version_hash": 3140626635
+		},
+		"VP_OVERRIDE_MPU_MAIN_TOGGLE": {
+			"string": "Override MPU Behaviour",
+			"version_hash": 2540424092
+		},
+		"VP_OVERRIDE_MPU_MAIN_TOGGLE_DESC": {
+			"string": "Overrides all MPUs with custom values.",
+			"version_hash": 421514411
+		},
+		"VP_OVERRIDE_MPU_MINERAL_EFFICIENCY": {
+			"string": "Mineral Efficiency Override",
+			"version_hash": 2852774818
+		},
+		"VP_OVERRIDE_MPU_MINERAL_EFFICIENCY_DESC": {
+			"string": "The MPU's mineral efficiency to be overriden with.",
+			"version_hash": 2545030161
+		},
+		"VP_OVERRIDE_MPU_REMASS_EFFICIENCY": {
+			"string": "Remass Efficiency Override",
+			"version_hash": 4028628613
+		},
+		"VP_OVERRIDE_MPU_REMASS_EFFICIENCY_DESC": {
+			"string": "The MPU's remass efficiency to be overriden with.",
+			"version_hash": 2399375924
+		},
+		"VP_OVERRIDE_MPU_KGPS": {
+			"string": "MPU Kg/s Override",
+			"version_hash": 952417195
+		},
+		"VP_OVERRIDE_MPU_KGPS_DESC": {
+			"string": "The MPU's speed to be overriden with.",
+			"version_hash": 2671515269
+		},
+		"VP_OVERRIDE_MPU_POWER_DRAW": {
+			"string": "MPU Power Draw Override",
+			"version_hash": 2436037042
+		},
+		"VP_OVERRIDE_MPU_POWER_DRAW_DESC": {
+			"string": "The MPU's power draw to override with.",
+			"version_hash": 1572861434
+		},
+		"VP_OVERRIDE_MPU_PRINTING_TOGGLE": {
+			"string": "Modify MPU Print Behaviour",
+			"version_hash": 3507720401
+		},
+		"VP_OVERRIDE_MPU_PRINTING_TOGGLE_DESC": {
+			"string": "Whether MPU printing behaviour should be modified.",
+			"version_hash": 2488607203
+		},
+		"VP_OVERRIDE_MPU_PRINTING_AMMO_TIME": {
+			"string": "MPU Ammo Print Time Override",
+			"version_hash": 3584430365
+		},
+		"VP_OVERRIDE_MPU_PRINTING_AMMO_TIME_DESC": {
+			"string": "The time taken (in seconds) between the printing of 10kg of ammo rounds to override the MPU with.",
+			"version_hash": 482354871
+		},
+		"VP_OVERRIDE_MPU_PRINTING_DND_TIME": {
+			"string": "MPU Drone Print Time Override",
+			"version_hash": 627392619
+		},
+		"VP_OVERRIDE_MPU_PRINTING_DND_TIME_DESC": {
+			"string": "The time taken (in seconds) between the printing of 100g of drone components to override the MPU with.",
+			"version_hash": 3939868437
+		},
+		"VP_OVERRIDE_MPU_PRINTING_POWER_DRAW": {
+			"string": "MPU Printing Power Draw Override",
+			"version_hash": 378988061
+		},
+		"VP_OVERRIDE_MPU_PRINTING_POWER_DRAW_DESC": {
+			"string": "The MPU's printing power draw to override with.",
+			"version_hash": 3724532037
 		}
 	},
 	"uk_UA": {

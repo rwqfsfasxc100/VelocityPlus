@@ -75,4 +75,5 @@ const LOAD_RESOURCES = {
 	"res://VelocityPlus/OCPVoyagerFix/ocp-209.tscn":{"original_path":"res://ships/ocp-209.tscn","config":{"id":"VelocityPlus","section":"VP_SHIPS","entry":"fix_voyager_MPU_in_OCP"}},
 	"res://VelocityPlus/ShowCrewAgenda/CrewBio.gd":{"original_path":"res://enceladus/CrewBio.gd"},
 	"res://VelocityPlus/SalaryAlert/Enceladus.gd":{"original_path":"res://enceladus/Enceladus.gd"},
+	"res://VelocityPlus/BetterRefining/MineralProcessingUnit.gd":{"original_path":"res://ships/modules/MineralProcessingUnit.gd"},
 }

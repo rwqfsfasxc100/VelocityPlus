@@ -11,7 +11,7 @@ credits=PoolStringArray( "VP_CREDITS_CONTRIBUTORS_HEADER", "VP_CREDITS_CONTRIBUT
 
 version_major=1
 version_minor=8
-version_bugfix=9
+version_bugfix=10
 
 [tags]
 
@@ -369,6 +369,103 @@ VP_SHIPS={
 "display_order_position": 5,
 "name": "VP_MIKES_MELT_ORE",
 "type": "bool"
+},
+"override_mpu": {
+"default": false,
+"description": "VP_OVERRIDE_MPU_MAIN_TOGGLE_DESC",
+"display_order_position": 18,
+"name": "VP_OVERRIDE_MPU_MAIN_TOGGLE",
+"type": "bool"
+},
+"override_mpu_ammo_print_time": {
+"default": 4.0,
+"description": "VP_OVERRIDE_MPU_PRINTING_AMMO_TIME_DESC",
+"display_order_position": 24,
+"max": 50.0,
+"min": 1.0,
+"name": "VP_OVERRIDE_MPU_PRINTING_AMMO_TIME",
+"requires_bools": [ "VelocityPlus/VP_SHIPS/override_mpu", "VelocityPlus/VP_SHIPS/override_mpu_modify_printing" ],
+"step": 1.0,
+"style": "slider",
+"type": "float"
+},
+"override_mpu_drone_print_time": {
+"default": 0.014,
+"description": "VP_OVERRIDE_MPU_PRINTING_DND_TIME_DESC",
+"display_order_position": 25,
+"max": 14.0,
+"min": 0.007,
+"name": "VP_OVERRIDE_MPU_PRINTING_DND_TIME",
+"requires_bools": [ "VelocityPlus/VP_SHIPS/override_mpu", "VelocityPlus/VP_SHIPS/override_mpu_modify_printing" ],
+"step": 0.007,
+"style": "slider",
+"type": "float"
+},
+"override_mpu_kgps": {
+"default": 50.0,
+"description": "VP_OVERRIDE_MPU_KGPS_DESC",
+"display_order_position": 21,
+"max": 1000.0,
+"min": 5.0,
+"name": "VP_OVERRIDE_MPU_KGPS",
+"requires_bools": [ "VelocityPlus/VP_SHIPS/override_mpu" ],
+"step": 5.0,
+"style": "slider",
+"type": "float"
+},
+"override_mpu_mineral_efficiency": {
+"default": 0.5,
+"description": "VP_OVERRIDE_MPU_MINERAL_EFFICIENCY_DESC",
+"display_order_position": 19,
+"max": 1.0,
+"name": "VP_OVERRIDE_MPU_MINERAL_EFFICIENCY",
+"requires_bools": [ "VelocityPlus/VP_SHIPS/override_mpu" ],
+"step": 0.05,
+"style": "slider",
+"type": "float"
+},
+"override_mpu_modify_printing": {
+"default": false,
+"description": "VP_OVERRIDE_MPU_PRINTING_TOGGLE_DESC",
+"display_order_position": 23,
+"name": "VP_OVERRIDE_MPU_PRINTING_TOGGLE",
+"requires_bools": [ "VelocityPlus/VP_SHIPS/override_mpu" ],
+"type": "bool"
+},
+"override_mpu_power_draw": {
+"default": 150.0,
+"description": "VP_OVERRIDE_MPU_POWER_DRAW_DESC",
+"display_order_position": 22,
+"max": 300.0,
+"min": 1.0,
+"name": "VP_OVERRIDE_MPU_POWER_DRAW",
+"requires_bools": [ "VelocityPlus/VP_SHIPS/override_mpu" ],
+"step": 1.0,
+"style": "slider",
+"type": "float"
+},
+"override_mpu_print_power_draw": {
+"default": 70.0,
+"description": "VP_OVERRIDE_MPU_PRINTING_POWER_DRAW_DESC",
+"display_order_position": 26,
+"max": 200.0,
+"min": 10.0,
+"name": "VP_OVERRIDE_MPU_PRINTING_POWER_DRAW",
+"requires_bools": [ "VelocityPlus/VP_SHIPS/override_mpu", "VelocityPlus/VP_SHIPS/override_mpu_modify_printing" ],
+"step": 10.0,
+"style": "slider",
+"type": "float"
+},
+"override_mpu_remass_efficiency": {
+"default": 0.5,
+"description": "VP_OVERRIDE_MPU_REMASS_EFFICIENCY_DESC",
+"display_order_position": 20,
+"max": 1.0,
+"name": "VP_OVERRIDE_MPU_REMASS_EFFICIENCY",
+"requires_bools": [ "VelocityPlus/VP_SHIPS/override_mpu" ],
+"step": 0.05,
+"style": "slider",
+"type": "float"
 },
 "override_turret_autofire": {
 "default": false,
